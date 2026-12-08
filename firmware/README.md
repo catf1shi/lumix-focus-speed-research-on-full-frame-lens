@@ -31,9 +31,9 @@ firmware/
 │   ├── …（完整列表见 ../data/firmware_tree.txt）
 │   ├── Contemporary_…/
 │   └── Sports_…/
-├── leica/              README（待补）
-├── samyang/            README（待补）
-└── viltrox/            README（待补）
+├── leica/              SL-Lenses/SLLens12.plf（全系合包，44 段 / 17 型号）
+├── samyang/            AF_35-150mm_F2-2_8/（7801V360.plf + 官方原始 zip）
+└── viltrox/            README（固件直链未取到，仅见 PC 客户端）
 ```
 
 说明：

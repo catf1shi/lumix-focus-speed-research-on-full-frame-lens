@@ -27,23 +27,26 @@ data/*.csv, *.json                         # 结构化清单（供二次分析�
 
 | 品牌 | 支数 | 格式 | 版本 | 来源 |
 |---|---|---|---|---|
-| Panasonic（原厂 L 卡口全系） | 17 | `.plf`（容器内 3 段） | V2.0 | 官方 CGI `download_lmount.cgi` |
-| Sigma（L 卡口全部在售镜头） | 见 `data/sigma_index.json` | `.plf`（容器内 2 段） | 各自最新 | 官方 `/en/support/download/*.plf` |
-| Leica | 待补 | 推测 `.lfu` | — | `leica-camera.com/en-int/downloads`（Drupal AJAX） |
-| Samyang | 待补 | `.hex` / 机身内更新 | — | `lksamyang.com` / `samyangtechmall` |
-| Viltrox | 待补 | `.vtx` / `.bin` | — | `viltrox.com/pages/download-center-1` |
+| Panasonic（原厂 L 卡口全系） | 17 | `.plf`，3 段 | V2.0 | 官方 CGI `download_lmount.cgi` |
+| Sigma（L 卡口在售全系） | 52 唯一（61 条目） | `.plf`，2 段 / 4 段 | 各自最新 | 官方 `/en/support/download/*.plf` |
+| Leica（SL 全系合包） | 1（44 段 / 17 型号） | `.plf`，44 段 | v12 | `leica-camera.com/sites/default/files/SLLens12.plf` |
+| Samyang | 1 | `.plf`，2 段 | v3.60 | `samyangtechmall.com/exec/front/Board/download` |
+| Viltrox | 0 | `.vtx` / `.bin`（未取到） | — | `viltrox.com/pages/download-center-1` |
+
+四家全部是 `LENS-UPDATE-FILE-SOF:` 容器，差异见 `notes/05_four-brand-plf.md`。
 
 ---
 
 ## 十条结论（截至本版）
 
-1. **`.plf` 是 L 卡口联盟的共用镜头固件容器**，不是松下私有格式。适马 L 卡口固件首字节
-   同样是 `LENS-UPDATE-FILE-SOF:`，尾标记 `LENS-UPDATE-FILE-EOH:` 同样存在。
+1. **`.plf` 是 L 卡口联盟的共用镜头固件容器**，四家实测全部命中：
+   松下、适马、三阳、徕卡的首字节都是 `LENS-UPDATE-FILE-SOF:`，尾标记 `-EOH:` 同样存在。
 2. 容器**明文、不加密、不压缩**（段 1 可直接反汇编），因此任何 L 卡口机身的镜头更新流程
    都必须能解析它——这也解释了机身侧为什么会有 `lgn_plfupdate.c` 这样的通用模块。
-3. **松下与适马的头布局不同**：松下 EOH 固定在 `0x58`、段数恒为 3；适马 EOH 在 `0x45`、
-   段数为 2。字段 `0x16`（松下 `02 07` / 适马 `03 07`）与 `0x18`（松下 `e9 03`=1001 /
-   适马 `e9 04`=1257）是厂商差异的第一现场。
+3. **四家是同一容器的四种方言**：松下 `0x16`=`02 07` / 适马、三阳 `03 07` / 徕卡 `01 07`；
+   段数 3 / 2 / 2 / 44；打包粒度上只有徕卡是"全系合包"，其余一镜一包。
+4. **三阳与适马固件平台同源**：`0x16`、`0x18`（`e9 04`）、段数、EOH 位置逐项一致，
+   型号 ID 落在相邻区间（`0x27801` vs `0x25003–0x26053`）。
 4. 松下 17 支里，**8 支带完整 RTOS 符号**（`INITIAL_TSK / DATA_LATCH_TSK / TRANS_TSK /
    EXP1_TSK / EXP2_TSK / BLCOM_TSK / CMD_TSK / USER_TSK / OIS_TSK`），9 支被 strip。
 5. **`EXP1_TSK` / `EXP2_TSK` 在全部带符号固件中一致存在** —— DFD 双曝光是端到端设计，
