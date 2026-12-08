@@ -74,3 +74,32 @@
 3. **补 Viltrox**：从其固件指南页或 DFU 客户端更新包里提取 `.vtx` 样本。
 4. **补 Leica 历史版本**：`SLLens11.plf` 等旧包若仍在 CDN 上，可做版本差分。
 5. **段索引表**：把徕卡 44 段与 17 个型号名串一一对应，作为"合包"格式的完整样例。
+
+
+## 6. 唯卓仕（Viltrox）：第五种方言，且数据区加密
+
+2026-12 打通。站内 L 卡口共 6 支，只有 1 支提供 SD 卡包。
+
+| 型号 | 版本 | SD 卡 `.plf` |
+|---|---|---|
+| AF 16mm F1.8 L | V2.0 | 已入库，333,658 B |
+| AF 14mm F4.0 Air L | V1.3 | 仅电脑客户端 |
+| AF 20mm F2.8 Air L | V1.3 | 仅电脑客户端 |
+| AF 28mm F4.5 L | V1.3 | 仅电脑客户端 |
+| AF 40mm F2.5 Air L | V1.2 | 仅电脑客户端 |
+| AF 50mm F2.0 Air L | V1.4 | 仅电脑客户端 |
+
+结构实测（`V0220200.plf`）：
+
+- `0x16` = `06 07` —— 第五种厂商字节，与 `02 07`/`03 07`/`01 07` 并列
+- `0x18` = 59915 —— 与徕卡完全相同，说明“结构版本”是联盟统一定义
+- 2 段，`model_id` 169985，EOH 在 0x45，标记尾是 `LENS-UPDATE-FILE-EOH:Viltrox`
+- EOH 后直接跟型号串 `AF 16/1.8 L` 与 14 位时间戳 `20261123000000`
+- `bx_lr` = 5，段标记（PSLFDH/HDFLSP/PSLFDI/IDFLSP/PSLF00/EOPSLF）全 0，字符串区是伪随机 6 字节块
+
+判定：**Viltrox 的数据区是密文，不是明文代码**。这支固件在能力矩阵里全 0（`dfd/ois/bt/segm/tsk`），
+属于“加密导致不可测”，不能当作“没有该硬件”。
+
+下载通道特殊点：`/filedownload/<id>` 会跳到 `Customer/FileDownloadVerifyPass`，要求 4 位图形验证码
+（图在 `#vpic0`，地址 `FileUpload/Captcha?ran=...`，与 cookie 会话绑定）。纯 HTTP 抓取拿不到文件，
+必须用浏览器会话取图识别后提交。步骤写在 `firmware/viltrox/README.md`。
