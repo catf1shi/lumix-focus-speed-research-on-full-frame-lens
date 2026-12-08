@@ -28,6 +28,8 @@ NOTES = [
     ("16", "五家横比", "notes/16_cross-brand-comparison.md", "架构/代码量/61472 跨品牌"),
     ("17", "对焦时序/协同/标定", "notes/17_focus-sequence-coordination-calibration.md", "完整链路 + VCM 修正"),
     ("18", "基址确认与可改点", "notes/18_panasonic-base-and-modifiable-sites.md", "松下基址=0x08000000、字段名零引用、首批可改字节"),
+    ("19", "命令 0x21 与 handler 族", "notes/19_command-0x21-and-handler-family.md", "唯一命令码、发送 API、0xF 纠错"),
+    ("20", "组包函数与帧结构", "notes/20_frame-encode-function.md", "帧=索引+16位字、24 项、无 CRC、帧率上限"),
 ]
 
 DATA = [
@@ -96,6 +98,8 @@ TOOLS = [
     ("leica_xref.py", "徕卡字符串交叉引用"),
     ("base_confirm.py", "基址对照 + 名字零引用 + 可改点取证"),
     ("cmd_dispatch.py", "命令分发器抽取与区间反汇编"),
+    ("site_scan.py", "按 Thumb 编码统计结构偏移访问"),
+    ("frame_encode.py", "组包函数反汇编与帧索引提取"),
 ]
 
 def fw_summary():
