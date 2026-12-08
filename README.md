@@ -2,6 +2,8 @@
 
 **L 卡口镜头侧固件的资料库与基础数据集。**
 
+> 段级解剖与版本差分：`notes/08_segment-anatomy.md`、`notes/09_version-history-and-diff.md`
+
 不绑定任何机身型号。目标是给两类工作提供可复跑的基础数据：
 
 1. **相机固件调优 / 逆向**：机身侧镜头管理、镜头更新流程、厂商分支判定，需要知道镜头包里到底有什么。
@@ -33,6 +35,9 @@ firmware/<brand>/<model>/<file>     原始官方包，未修改
 notes/NN_<topic>.md                 研究笔记，编号即阅读顺序
 data/lens_capability.csv            每支镜头的能力矩阵（核心数据表）
 data/lens_full_analysis.csv         逐支深度分析（40 列：头字段/段/任务/字符串/熵）
+data/segment_map.csv                段级解剖（877 段：起止/占比/类别/熵/代码密度）
+data/segment_profile.csv            8 KB 窗口剖面（8578 行）
+data/cross_model_diff.csv           同档位横向差分（420 桶）
 data/firmware_tree.csv|txt          文件清单与目录树
 data/*_probe.csv, sigma_index.json  原始探测结果与型号映射
 tools/*.py                          采集与解析脚本，全部可复跑
