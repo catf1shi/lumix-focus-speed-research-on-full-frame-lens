@@ -51,3 +51,29 @@ bx_lr    5                                  ← 不可逆，数据区加密
 
 - 5 支 Air L 固件只在客户端内，未提取。
 - 加密算法未定：无明文符号、`bx_lr`=5、熵高，暂不能反汇编。
+
+
+## 6. 公开下载渠道（2026-12 全部核过）
+
+| 渠道 | 入口 | 验证码 | 结果 |
+|---|---|---|---|
+| 中文站 | `viltrox.com.cn/filedownload/<fileid>` → `Customer/FileDownloadVerifyPass` | 要 4 位图形验证码 | 拿到 `V0220200.plf` 333,658 B |
+| 国际站 CDN | `cdn.shopify.com/s/files/1/0104/0380/7298/files/16L-Mount_Firmware.plf` | 不需要 | 同一文件 |
+
+两文件 MD5 完全相同：`C6088549DAA3CE04795F92E018283CAE`。所以“验证码”只是防刷，不是加密分发。
+
+国际站（`viltrox.com`）用 sitemap 全量扫过 182 个 pages，L 卡口只有两个产品页：
+- `pages/af-16-1-8-l` —— 页面 Document Download 给 `16L-Mount_Firmware.plf` 直链
+- `pages/af-85-1-8-l-fe` —— 只给 macOS 客户端，没有镜头固件包
+
+CDN 命名规律是 `<焦距>L-Mount_Firmware.plf`，按此猜过 14L/20L/24L/28L/35L/40L/50L/85L/90L/135L 全部 404，
+说明国际站只发布过 16mm 这一支 L 口固件。
+
+其余 5 支 Air L（14/20/28/40/50）在中文站也确认没有 `filedownload` 引用、页面正文也没有“SD 卡升级”说明，
+**只有电脑客户端**（`Viltrox Lens` v1.1.5，Windows `.exe` / macOS `.zip`）。
+
+## 7. 结论
+
+Viltrox 的 L 卡口镜头侧公开固件，全网只到 1 支（16mm F1.8 L）。想要其余 5 支只有两条路：
+运行客户端（需插镜头）抓下载流量，或逆客户端取它的固件下载 API —— 后者不需要镜头，
+但需要安装并分析客户端程序。
