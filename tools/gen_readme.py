@@ -22,6 +22,7 @@ NOTES = [
     ("10", "内核级证据", "notes/10_rtos-kernel-evidence.md", "μT-Kernel、骨架/参数分界、LZMA 否证"),
     ("11", "通信参数逐支", "notes/11_comm-params.md", "身份/能力/位置驱动/校准表四层"),
     ("12", "开发优化清单", "notes/12_dev-optimization-checklist.md", "19 个调参项、优化抓手、先验证再改"),
+    ("13", "通讯链路层", "notes/13_comm-link-layer.md", "MCU/总线/时钟/帧/周期"),
 ]
 
 DATA = [
@@ -48,6 +49,7 @@ DATA = [
     ("tuning_items.csv", "调参项字典解析（9690 条记录，19 项 TUNING）"),
     ("param_values.csv", "跨型号同名数值（116 项，含噪声，仅作线索）"),
     ("symbol_refs.csv", "符号字符串→字面量引用扫描（全 0）"),
+    ("link_keywords.csv", "通讯层关键词扫描（442 条命中）"),
 ]
 
 TOOLS = [
@@ -69,6 +71,10 @@ TOOLS = [
     ("tuning_dict.py", "出厂调参项字典解析"),
     ("param_values.py", "跨型号参数数值对比"),
     ("symbol_refs.py", "符号→字面量引用扫描"),
+    ("link_layer.py", "通讯层关键词扫描"),
+    ("link_deep.py", "MCU/寄存器识别与上下文 dump"),
+    ("link_clock.py", "通讯外设标识符提取"),
+    ("periph_map.py", "外设基址聚类"),
 ]
 
 def fw_summary():
