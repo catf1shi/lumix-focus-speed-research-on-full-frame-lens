@@ -1,0 +1,9 @@
+state,meaning,axes,lens_role
+LensMaster,镜头主导(OIS出力),2,主
+BodyMaster,机身主导(BIS出力),3,让位
+BIS Only,仅机身防抖,3,无
+BIS_Mov,仅机身防抖-运动分支,3,无
+ShareStill,共享-静态,2+3,各半
+ShareMov,共享-运动,2+3,各半
+ShareMon,共享-监控(取景待机),2+3,低功耗
+UNKNOWN,未定,,
