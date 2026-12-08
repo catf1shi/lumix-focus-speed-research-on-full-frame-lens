@@ -1,0 +1,16 @@
+module_name,file_offset,va,role
+lensCommCtl.c,0x01D9D0F0,0x11E7E9354,镜头通信控制(命令收发)
+lensDataProc.c,0x01DF4770,0x11E8409D4,镜头数据处理
+lensFocus.c,0x01E03A30,0x11E84FC94,镜头对焦
+lensReadCommand.c,0x01E04108,0x11E85036C,读命令
+lensSequenceFunc.c,0x01E04680,0x11E8508E4,命令序列(含 lens focusDrive NG)
+lensMemoryMap_defalut.c,0x01E040E0,0x11E850344,镜头内存映射定义
+lensTimer.c,0x01E071C0,0x11E853424,镜头计时
+lensZoom.c,0x01E071D0,0x11E853434,变焦
+lens_manager.c,0x01E093C0,0x11E855624,管理器(含 WOBRING_FOCUS_ERROR)
+lens_manager_thread.c,0x01E093E8,0x11E85564C,管理器线程
+lensManagerThreadMain.c,0x01E03C88,0x11E84FEEC,线程主循环
+lensManagerCreateData.c,0x01E03C70,0x11E84FED4,管理数据创建
+evm_lens.c,0x01D1668C,0x11E7628F0,EVM 镜头
+lensLancRemoteControl.c,0x01E03C00,0x11E84FE64,LANC 遥控
+af_pd_lens_drive.c,0x014E11F6,0x11DF2D45A,相位检测驱动镜头
