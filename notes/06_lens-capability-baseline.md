@@ -78,3 +78,22 @@ python tools/lens_capability.py     # 从 firmware/ 重建 CSV
 ```
 
 新增镜头只需按 `<brand>/<model>/<file>.plf` 放好，重跑即可自动进表。
+
+## 7. 全量逐支分析（新增）
+
+`tools/lens_full_analysis.py` 对 80 支逐支输出 40 列：头部 0x15–0x45 原始字节、段数、EOH、
+数据区起点、四个段标记计数、任务/队列/标志/周期对象**全名列表**、字符串抽样、整文件与首 64 KiB 熵、
+`bx_lr` 与数据区 `bx_lr`、以及压缩魔数探测结果。
+
+结果表：`data/lens_full_analysis.csv`
+人读版：`notes/07_lens-by-lens.md`（按品牌分表，逐支一行）
+
+### 压缩判定：zlib 假设已否证
+
+- 80 支全部能在数据区找到 `78 9C` / `78 01` / `78 DA` 字节串。
+- 但对 33 支低 `bx_lr` 样本按 zlib（wbits 15 / -15 / 31 / 47）解压，**全部失败**。
+- 判定：这些 `78 xx` 是代码区普通字节，不是标准 zlib 流头。压缩/加壳算法仍未确定。
+- 下一步：用长度账推定 —— 同一厂商带符号与不带符号两支的同段长度差、
+  或同型号跨版本体积差，若与压缩率常数吻合再反推算法。
+
+工具：`tools/decompress_test.py` → `data/decompress_report.csv`。

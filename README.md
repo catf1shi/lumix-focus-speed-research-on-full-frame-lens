@@ -32,6 +32,7 @@
 firmware/<brand>/<model>/<file>     原始官方包，未修改
 notes/NN_<topic>.md                 研究笔记，编号即阅读顺序
 data/lens_capability.csv            每支镜头的能力矩阵（核心数据表）
+data/lens_full_analysis.csv         逐支深度分析（40 列：头字段/段/任务/字符串/熵）
 data/firmware_tree.csv|txt          文件清单与目录树
 data/*_probe.csv, sigma_index.json  原始探测结果与型号映射
 tools/*.py                          采集与解析脚本，全部可复跑
@@ -86,7 +87,8 @@ tools/*.py                          采集与解析脚本，全部可复跑
 - **符号被 strip ≠ 无该硬件**。适马 52 支、三阳 1 支的 `tsk` 全为 0，因此矩阵里它们的
   `ois` / `bluetooth` 也是 0 —— 但这只代表"固件里看不到符号"，不代表镜头没有防抖或蓝牙。
   适马 `100-400 DG DN OS`、`70-200 DG DN OS` 显然有 OS，需要靠实物规格、EXIF 或通信抓包补证。
-- 33 支固件 `bx_lr ≤ 10`，代码段疑似压缩/加密，反汇编前需先解压；解压方法尚未确定。
+- 33 支固件 `bx_lr ≤ 10`，代码段疑似压缩/加壳。已对 80 支全量试过 zlib
+  （wbits 15 / -15 / 31 / 47），**全部解压失败**；`78 9C` 的命中更像代码字节而非流头。算法仍未定。
 - 徕卡合包 44 段与"17 个型号"的对应只定位到名字串，段索引表尚未完整解析。
 - `.plf` 头里 `0x18`、`0x1a`、`0x24` 三个字段的语义仍属推测（结构常量 / 镜头族 / 版本）。
 - Viltrox 与 Samyang 其余型号的批量入口未打通（见 `firmware/*/README.md`）。
