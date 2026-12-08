@@ -1,80 +1,76 @@
-# 04 · 其他 L 卡口厂商与对 S5M2 AF 的结论
+# 04 · 厂商差异：可测特性与固件分支
 
-## 1. 三个外部厂商的现状
+本篇只讲"从镜头固件里能看到什么差异"，不绑定任何机身。
+
+## 1. 三个外部厂商的获取方式
 
 ### Leica
 
 - 统一入口 `https://l-mount.com/en/firmware` 分 LEICA / PANASONIC / SIGMA 三栏，
-  LEICA 栏跳到 `https://leica-camera.com/en-int/downloads`。
-- 该页是 Drupal 渲染（1.19 MB HTML），**无任何静态 `.lfu` / `.zip` 链接**，下载项由
-  AJAX 动态渲染，尚未定位到其 JSON 端点。
-- 已知格式：Leica 固件为 `.lfu`（Leica Firmware Update），机身与镜头共用同一后缀。
-- 状态：**待补**。优先猜测端点：`/en-int/downloads?f[0]=product_family:...` 的
-  Drupal Views AJAX 视图，或 `/en-int/api/downloads`。
+  LEICA 栏跳 `https://leica-camera.com/en-US/downloads?field_media_document_topic=1074`。
+- 该页是 Drupal，`download_area` 视图走 `POST /en-int/views/ajax`；但结果页 HTML 里
+  已直接带静态链接，无需模拟 AJAX 就能取到：`/sites/default/files/SLLens12.plf`。
+- 打包方式：**全系合包**，44 段、17 个型号名串。
 
 ### Samyang（三阳）
 
-- L 卡口新镜头已放弃 Lens Station，改为 **机身内更新**：固件文件放 SD 卡根目录，
-  由相机菜单执行刷写（示例：AF 35-150mm F2-2.8 L，Version 3.6）。
-- 旧路线：`.hex` 文件 + Lens Manager 桌面软件。
-- 入口：`https://www.lksamyang.com/en/support/support-download.php?sub_type=2`、
-  `https://samyangtechmall.com/article/자료실/7/4152`。
-- 意义：Samyang 走"机身内更新"说明 **L 卡口机身必须能解析第三方固件包**——
-  这对我们研究机身侧 `lgn_plfupdate.c` 的厂商分支逻辑是直接证据。
+- 单篇资料页 `https://samyangtechmall.com/article/资料室/7/<no>`，
+  直链 `https://samyangtechmall.com/exec/front/Board/download/?no=<no>&realname=<日期路径>.zip&filename=<名>.zip`。
+- **主机必须是 `samyangtechmall.com`**，换 `lksamyang.com` 会 404。
+- 列表页 `/article/资料室/7` 返回 68 字节（需 JS），批量抓取未打通；单篇可达。
+- 已收 `AF 35-150mm F2-2.8 L v3.60`，zip 内唯一文件 `7801V360.plf`。
 
 ### Viltrox（唯卓仕）
 
-- 扩展名 `.vtx` / `.bin`，更新方式是把文件拖进名为 **"Viltrox DFU"** 的 USB 盘。
-- 入口：`https://viltrox.com/pages/download-center-1`，另有 PC 客户端 Viltrox Lens。
-- 状态：**待补**，直链未取到。
+- 扩展名 `.vtx` / `.bin`，更新方式为拖入 "Viltrox DFU" USB 盘。
+- `https://viltrox.com/pages/download-center-1` 只暴露 PC/macOS 客户端，
+  镜头固件直链尚未出现；未收录。
 
-**横向结论**：联盟里只有**松下与适马用 `.plf`**，Leica 用 `.lfu`，Samyang/Viltrox 用
-各自格式 + 各自更新工具。所以"联盟共用一套容器"只在 `.plf` 两者之间成立——
-真正可对比的样本就是本仓库已收的 17 + 52 支。
+**横向结论**：联盟里只有 **松下 / 适马 / 三阳 / 徕卡** 四家用 `.plf`。
+这就是本仓库能做的全部横向对比范围。
 
-## 2. 对 S5M2 对焦研究的四条硬结论
+## 2. 四条硬事实
 
-### 2.1 镜头侧改造这条路基本封死
+### 2.1 镜头 MCU 是 ARM32 / Thumb-2
 
-- 镜头 MCU 是 **ARM32 / Thumb-2**，机身是 **ARM64**。算法不可直接搬运。
-- 松下 9 支固件符号被 strip、适马 52 支全无符号且 25 支代码段疑似压缩。
-- 刷写链路在机身侧闭环（`lgn_plfupdate.c` + `lens_manager_thread`），
-  且带型号名锚点（`LUMIX S 50/F1.4` 等 32 字节定长串）做身份校验。
-- **结论：改造重心只能落在机身 `/06_compress_pr` 里的 AF 编排层。**
+- 松下固件里 `INITIAL_TSK` 前两词 `0x10038075`、`0x10061A6D` 都是奇数（Thumb 位）。
+- 全文件 `bx lr`(0x4770) 418 处、`push {…,lr}` 67 处；ARM64 `ret` 为 0。
+- 徕卡合包 `bx lr` 4892 处、适马明文样本 511–512 处，同为 Thumb 代码。
 
-### 2.2 DFD 双曝光是镜头侧独立节拍，不是机身逐帧触发
+这条是架构事实，对"读哪一层代码"有直接意义：镜头侧的调度与驱动都在 Thumb 段里。
 
-- `EXP1_TSK` / `EXP2_TSK` 在 8 支带符号固件里全部存在，且是**独立任务**。
-- 含义：镜头要先跑完两次曝光才产出 PSF 差异数据，机身才能算深度。
-- 在机械快门连拍里，"镜头动一下 → 曝两帧 → 算 PSF → 再动"与"每秒 9 次开帘"天然冲突，
-  这正是机械 H + AFC 只有 7 fps 的物理来源之一。
+### 2.2 DFD 双曝光的任务层只属于松下
 
-### 2.3 适马镜头在 S5M2 上大概率只走 PDAF
+- `EXP1_TSK` / `EXP2_TSK` 在松下 17 支中的 8 支全部存在，且是独立任务。
+- 徕卡、适马、三阳固件里都没有这两个符号，也没有松下的 `PSLFDH` 自描述段头。
+- **判定：DFD 是松下自有实现，不是联盟标准。**
 
-- 适马固件无 `EXP1/EXP2` 任务、无 `PSLFDH` 段标记、无松下式双曝光头。
-- 所以在 AFC 决策里，"松下原厂镜头"和"适马镜头"走的是两条不同分支。
-- **实测建议**：同一机位分别用 S-R2060 与适马 28-70 F2.8 拍 AFC 连拍，比较合焦率曲线；
-  若适马明显更依赖机身前馈预测，则说明 DFD 分支没被启用。这是可验证的预测。
+### 2.3 适马与三阳同平台
 
-### 2.4 真正的优化入口在机身 L1/L2 层
+- `0x16` 同 `03 07`；`0x18` 同为 `e9 04`（59652/1257）；段数同 2；EOH 同 `0x45`。
+- 型号 ID 落在相邻区间：Samyang `0x27801` vs Sigma `0x25003–0x26053`。
+- 因此"适马这类包没有 DFD 任务层"的描述，对三阳同样成立。
 
-结合索尼 E 卡口的三条调度哲学（Lag-2 点单、结果过期外推、指令打包）：
+### 2.4 厂商判定在头部两个字节
 
-| 层 | 改动 | 对应病根 |
-|---|---|---|
-| L0 节拍源 | AF 从"每张一次"改为"按帧驱动" | 机械档 AFC 与 AFS 差 31.8 ms |
-| L1 指令流水 | "确认-放行"改为"点单-超时放行"，用位移预测兜底 | 每张要等 AF 确认才许开帘 |
-| L2 分区调度 | 7 个 PDAF 分区热/冷分级，冷区降频 | 每帧调 7 次 `0x11CD9DB84` |
-| L3 仲裁 | AF 与连拍解耦边界；SH30 不动 | 33.3 ms 周期下 AFC 照样跑满 30 张（Δ=0），说明算力不是瓶颈 |
+- `0x16` 实测三值：`02 07`（松下）、`03 07`（适马/三阳）、`01 07`（徕卡）。
+- `0x1a` 在松下内部还会按镜头族分化（变焦 `07/0f/13/15`、定焦 `0a/19/01`）。
+- 任何解析 `.plf` 的实现，第一步必然是读这两个字节。
 
-`ctx+0x5F0` 取值集合实测为 `{0, 2, 5, 9, 30}`，**全镜像无一处写 7** ——
-机械 H + AFC 的 7 fps 是编排结果，不是可改常量。这条已在机身侧证实，
-镜头侧数据（本仓库）与它不矛盾：镜头没有能力"多给"帧。
+## 3. 能力矩阵与盲区
 
-## 3. 下一步（按优先级）
+`data/lens_capability.csv` 给 80 支镜头逐列事实（`dfd`/`ois`/`bluetooth`/`tsk`/`bx_lr`…）。
+读法与统计见 `notes/06_lens-capability-baseline.md`。
 
-1. **补 Leica `.lfu`**：定位 Drupal AJAX 端点，取 1–2 支 SL 镜头固件，验证是否也是联盟容器。
-2. **补 Samyang / Viltrox**：各取 1 支，确认它们进机身 `lgn_plfupdate` 时走哪条分支。
-3. **适马 vs 松下 AFC 实测**：同一机位、同一目标、同一曝光，读 EXIF `SubSecTimeOriginal`
-   比较每张间隔，验证 2.3 的预测。
-4. **松下 V2.7 明文**：现有镜像是 S5M2 V3.7，用户机是 S5M2X V2.7，需补 `06_compress_pr`。
+必须强调的一条：**`tsk = 0` 只代表符号不可见，不代表硬件不存在**。
+适马 5 支 OS 镜头（`100-400`、`60-600`、`150-600`、`70-200`、`500 F5.6`）在矩阵里
+`ois` 也是 0，因为固件 strip 了符号。补证要靠实物规格、EXIF、通信抓包、或先解压再反汇编。
+
+## 4. 下一步（按优先级）
+
+1. **解压那 33 支高熵固件**：`bx_lr ≤ 10` 的样本，先确定压缩算法（对比段 1 与段 2 的解压前后长度），
+   解压后才能真正读驱动与稳像实现。
+2. **补 Samyang 其余型号**：用浏览器渲染列表页拿全部资料号，再按已知直链模式批量取。
+3. **补 Viltrox**：从其固件指南页或 DFU 客户端更新包里提取 `.vtx` 样本。
+4. **补 Leica 历史版本**：`SLLens11.plf` 等旧包若仍在 CDN 上，可做版本差分。
+5. **段索引表**：把徕卡 44 段与 17 个型号名串一一对应，作为"合包"格式的完整样例。

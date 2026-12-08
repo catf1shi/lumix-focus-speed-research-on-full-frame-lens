@@ -1,73 +1,112 @@
-# Lumix Focus Speed Research — on Full-Frame Lenses
+# L-Mount Lens Firmware Research
 
-面向 **Panasonic DC-S5M2 / S5M2X（Milbeaut M20V）** 的自动对焦速度与合焦率研究，
-研究对象是 **L 卡口全画幅镜头固件本体**（`LENS-UPDATE-FILE` / `.plf` 容器）。
+**L 卡口镜头侧固件的资料库与基础数据集。**
 
-本仓库的目的不是"调相机参数"，而是把镜头侧的执行器逻辑（focus drive、DFD 双曝光、
-位置上报节拍）拆出来，判断"提高 AF 速度 / 合焦率"的改动到底能不能落在镜头侧，
-以及联盟内不同厂商在同一容器里到底写了什么不同的东西。
+不绑定任何机身型号。目标是给两类工作提供可复跑的基础数据：
+
+1. **相机固件调优 / 逆向**：机身侧镜头管理、镜头更新流程、厂商分支判定，需要知道镜头包里到底有什么。
+2. **镜头固件开发 / 分析**：每支镜头的固件结构、任务模型、驱动与稳像实现、可反汇编程度。
+
+仓库只做**采集、解析、对照、归档**，不提供刷写工具，不涉及任何签名绕过。
 
 ---
 
-## 目录约定
+## 已收录：80 支镜头固件
+
+| 品牌 | 条目 | 唯一固件 | 格式 | 版本 | 打包粒度 |
+|---|---|---|---|---|---|
+| Panasonic | 17 | 17 | `.plf` 3 段 | V2.0 全系 | 一镜一包 |
+| Sigma | 61 | 52 | `.plf` 2 段（50）/ 4 段（2） | 各自最新 | 一镜一包 |
+| Leica | 1 | 1 | `.plf` 44 段 | v12 | **全系合包**（17 型号 / 44 条目） |
+| Samyang | 1 | 1 | `.plf` 2 段 | v3.60 | 一镜一包 |
+| Viltrox | 0 | 0 | `.vtx` / `.bin`（未取到） | — | — |
+
+四家实测全部是 `LENS-UPDATE-FILE-SOF:` 容器 —— 这是 L 卡口联盟级的镜头固件格式，
+不是某一家私有。
+
+---
+
+## 目录
 
 ```
-firmware/<brand>/<model>/<version file>     # 原始官方固件包，未修改
-notes/NN_<topic>.md                        # 研究笔记，编号即阅读顺序
-tools/*.py                                 # 可复跑的采集与解析脚本
-data/*.csv, *.json                         # 结构化清单（供二次分析）
+firmware/<brand>/<model>/<file>     原始官方包，未修改
+notes/NN_<topic>.md                 研究笔记，编号即阅读顺序
+data/lens_capability.csv            每支镜头的能力矩阵（核心数据表）
+data/firmware_tree.csv|txt          文件清单与目录树
+data/*_probe.csv, sigma_index.json  原始探测结果与型号映射
+tools/*.py                          采集与解析脚本，全部可复跑
 ```
 
-品牌目录一律小写：`panasonic` / `sigma` / `leica` / `samyang` / `viltrox` / `other`。
-型号目录用厂商官方型号名（松下 `S-R2060` 这种短码，适马用焦距+光圈+系列名）。
+品牌目录：`panasonic` / `sigma` / `leica` / `samyang` / `viltrox`。
+型号目录用官方型号名（松下 `S-R2060`，适马 `Art_20mm_F1_4_DG_DN`，徕卡 `SL-Lenses`）。
 
 ---
 
-## 已收录固件
+## 核心数据表：`data/lens_capability.csv`
 
-| 品牌 | 支数 | 格式 | 版本 | 来源 |
-|---|---|---|---|---|
-| Panasonic（原厂 L 卡口全系） | 17 | `.plf`，3 段 | V2.0 | 官方 CGI `download_lmount.cgi` |
-| Sigma（L 卡口在售全系） | 52 唯一（61 条目） | `.plf`，2 段 / 4 段 | 各自最新 | 官方 `/en/support/download/*.plf` |
-| Leica（SL 全系合包） | 1（44 段 / 17 型号） | `.plf`，44 段 | v12 | `leica-camera.com/sites/default/files/SLLens12.plf` |
-| Samyang | 1 | `.plf`，2 段 | v3.60 | `samyangtechmall.com/exec/front/Board/download` |
-| Viltrox | 0 | `.vtx` / `.bin`（未取到） | — | `viltrox.com/pages/download-center-1` |
+每行一支镜头，列只放**从固件本身能直接读出的事实**，不含机身侧推断：
 
-四家全部是 `LENS-UPDATE-FILE-SOF:` 容器，差异见 `notes/05_four-brand-plf.md`。
+| 列 | 含义 |
+|---|---|
+| `bytes` / `segments` / `eoh_off` | 体积、段数、EOH 标记偏移 |
+| `vendor_16` / `f18` | 头部厂商字节与结构常量（区分四方言的关键） |
+| `model_id` | `0x20` 处 u32 BE 型号 ID |
+| `tsk` / `dtq` / `sem` | 可见的 RTOS 任务 / 消息队列 / 信号量符号数量 |
+| `dfd` | `EXP1_TSK`/`EXP2_TSK` 命中数（DFD 双曝光的任务层证据） |
+| `ois` | OIS 任务族命中数 |
+| `bluetooth` | `BLCOM` 任务族命中数（镜头侧蓝牙栈） |
+| `uart` / `spi` | 串行与 SPI 子接口标志 |
+| `segm` | 段内自描述标记 `PSLFDH`/`HDFLSP`/`PSLFDI`/`EOPSLF` |
+| `bx_lr` / `arm64_ret` | ARM32 Thumb 返回 / ARM64 返回指令数（判断架构与是否压缩） |
+| `hi_ent` | 高熵 4 KiB 块数量（压缩/加密区规模） |
+| `name_string` | 固件内置的型号名字串（身份锚点） |
+
+**用法**：查某支镜头是否有 DFD 任务层、是否有稳像任务、代码是否明文可逆，
+直接按 `brand` + `model` 过滤即可。
 
 ---
 
-## 十条结论（截至本版）
+## 十条已证事实
 
-1. **`.plf` 是 L 卡口联盟的共用镜头固件容器**，四家实测全部命中：
-   松下、适马、三阳、徕卡的首字节都是 `LENS-UPDATE-FILE-SOF:`，尾标记 `-EOH:` 同样存在。
-2. 容器**明文、不加密、不压缩**（段 1 可直接反汇编），因此任何 L 卡口机身的镜头更新流程
-   都必须能解析它——这也解释了机身侧为什么会有 `lgn_plfupdate.c` 这样的通用模块。
-3. **四家是同一容器的四种方言**：松下 `0x16`=`02 07` / 适马、三阳 `03 07` / 徕卡 `01 07`；
-   段数 3 / 2 / 2 / 44；打包粒度上只有徕卡是"全系合包"，其余一镜一包。
-4. **三阳与适马固件平台同源**：`0x16`、`0x18`（`e9 04`）、段数、EOH 位置逐项一致，
-   型号 ID 落在相邻区间（`0x27801` vs `0x25003–0x26053`）。
-4. 松下 17 支里，**8 支带完整 RTOS 符号**（`INITIAL_TSK / DATA_LATCH_TSK / TRANS_TSK /
-   EXP1_TSK / EXP2_TSK / BLCOM_TSK / CMD_TSK / USER_TSK / OIS_TSK`），9 支被 strip。
-5. **`EXP1_TSK` / `EXP2_TSK` 在全部带符号固件中一致存在** —— DFD 双曝光是端到端设计，
-   不是某一支镜头的特例。这条对"连拍时 DFD 为什么跟不上"是关键证据。
-6. 镜头 MCU 是 **ARM32 / Thumb-2**（`0x10038075`、`0x10061A6D` 均带 Thumb 位；
-   全文件 `bx lr` 418 处、`push {..,lr}` 67 处，无一条 ARM64 `ret`）。
-   **把机身 ARM64 的 AF 算法移植到镜头侧这条路不通**。
-7. 机身 `/06_compress_pr` 明文里有 `lens_manager.c` + `lens_manager_thread.c` 常驻线程，
-   以及 `lgn_plfupdate.c` 等 13 个 `lgn_*` 模块：镜头固件更新与镜头状态管理都在机身侧闭环。
-8. 松下 `ctx+0x5F0`（连拍 fps 档位）取值集合实测为 **{0, 2, 5, 9, 30}**，全镜像无一处写 7；
-   **机械 H + AFC 的 7 fps 是编排结果，不是可改常量**。改常量方案已放弃。
-9. 索尼 E 卡口的"Lag-2 点单 + 结果过期外推 + tagged records 打包"三条调度哲学可借鉴，
-   但电气层与帧格式**全部不可移植**。落到 S5M2 就是 L0 节拍源 / L1 指令流水 /
-   L2 分区调度 / L3 仲裁 四层重写。
-10. 官方历史固件**不可得**：松下只保留最新版，9 个旧版本号 POST 全部 302；archive.org 无二进制。
-    版本差分只能靠厂商之间横向对比（本就是本仓库的主线）。
+1. `.plf` 是联盟四家共用容器：松下、适马、三阳、徕卡首字节与尾标记完全一致。
+2. 容器明文、不加密、不压缩（段 1 可直接反汇编）；解析它不需要密钥。
+3. 四家是同一容器的四种方言：`0x16` = `02 07`（松下）/ `03 07`（适马、三阳）/ `01 07`（徕卡）。
+4. 段数是方言的一部分：松下恒 3、适马 2 或 4、三阳 2、徕卡 44。
+5. 打包粒度两种：一镜一包（松下/适马/三阳）与全系合包（徕卡）。
+6. 松下是唯一在固件里带完整 RTOS 符号的厂商：9 个具名任务（`INITIAL / DATA_LATCH / TRANS / EXP1 / EXP2 / BLCOM / CMD / USER / OIS_TSK`），跨 17 支中的 8 支。
+7. `EXP1_TSK`/`EXP2_TSK` 只出现在松下固件里 → **DFD 双曝光是松下自有实现，不是联盟标准**。
+8. 三阳与适马固件平台同源：`0x16`、`0x18`、段数、EOH、型号 ID 区间逐项吻合。
+9. 镜头 MCU 是 ARM32 / Thumb-2（`0x10038075`、`0x10061A6D` 带 Thumb 位；`bx lr` 普遍存在；`ret` 为 0）。
+10. 型号 ID 编码两家不同：松下用焦距码（`20 60` = 20-60mm），适马/三阳用流水号（`0x25003–0x27801`）。
+
+---
+
+## 已知盲区（写清楚，不假装完整）
+
+- **符号被 strip ≠ 无该硬件**。适马 52 支、三阳 1 支的 `tsk` 全为 0，因此矩阵里它们的
+  `ois` / `bluetooth` 也是 0 —— 但这只代表"固件里看不到符号"，不代表镜头没有防抖或蓝牙。
+  适马 `100-400 DG DN OS`、`70-200 DG DN OS` 显然有 OS，需要靠实物规格、EXIF 或通信抓包补证。
+- 33 支固件 `bx_lr ≤ 10`，代码段疑似压缩/加密，反汇编前需先解压；解压方法尚未确定。
+- 徕卡合包 44 段与"17 个型号"的对应只定位到名字串，段索引表尚未完整解析。
+- `.plf` 头里 `0x18`、`0x1a`、`0x24` 三个字段的语义仍属推测（结构常量 / 镜头族 / 版本）。
+- Viltrox 与 Samyang 其余型号的批量入口未打通（见 `firmware/*/README.md`）。
+
+---
+
+## 复跑
+
+```bash
+python tools/plf_probe.py <dir> <out.csv>     # 容器头 / 符号 / 熵
+python tools/lens_capability.py               # 重建 data/lens_capability.csv
+python tools/harvest_sigma.py                 # 重抓适马（详情页 → 许可片段 → 直链）
+python tools/build_repo.py                    # 重建品牌/型号目录树
+```
+
+各厂商的确切抓取路径记录在 `notes/` 与 `firmware/<brand>/README.md` 里。
 
 ---
 
 ## 合法性
 
-所有固件均为厂商公开发布的官方更新包，仅用于**互操作研究**（GPL/LGPL 反编译条款与
-本地设备维修权范围内的分析）。仓库不提供任何刷写工具、不提供绕过签名校验的方法，
-也不承担刷写风险。刷写请使用厂商官方流程。
+所有固件均为厂商公开发布的官方更新包，仅用于互操作研究与本地设备分析。
+仓库不提供刷写工具、不提供绕过签名的办法。刷写请走厂商官方流程。
