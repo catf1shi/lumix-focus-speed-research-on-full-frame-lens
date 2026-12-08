@@ -24,6 +24,7 @@ NOTES = [
     ("12", "开发优化清单", "notes/12_dev-optimization-checklist.md", "19 个调参项、优化抓手、先验证再改"),
     ("13", "通讯链路层", "notes/13_comm-link-layer.md", "MCU/总线/时钟/帧/周期"),
     ("14", "驱动/光圈/防抖", "notes/14_drive-aperture-stabilization.md", "三层模型、推速参数、OIS 协同"),
+    ("15", "常量池", "notes/15_literal-pool-constants.md", "三次收敛到 632 个可信常量"),
 ]
 
 DATA = [
@@ -52,6 +53,8 @@ DATA = [
     ("symbol_refs.csv", "符号字符串→字面量引用扫描（全 0）"),
     ("link_keywords.csv", "通讯层关键词扫描（442 条命中）"),
     ("panasonic_field_sequence.csv", "松下调试字段序列（890 条，驱动三层结构）"),
+    ("literal_pool_float.csv", "字面量池浮点常量（632 项，可信）"),
+    ("code_regions.csv", "17 支松下代码区偏移与长度"),
 ]
 
 TOOLS = [
@@ -77,6 +80,8 @@ TOOLS = [
     ("link_deep.py", "MCU/寄存器识别与上下文 dump"),
     ("link_clock.py", "通讯外设标识符提取"),
     ("periph_map.py", "外设基址聚类"),
+    ("literal_pool.py", "字面量池常量提取（v3）"),
+    ("code_float_pool.py", "代码区常量扫描（v2）"),
 ]
 
 def fw_summary():

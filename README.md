@@ -33,6 +33,7 @@
 | [12](notes/12_dev-optimization-checklist.md) | 开发优化清单 | 19 个调参项、优化抓手、先验证再改 |
 | [13](notes/13_comm-link-layer.md) | 通讯链路层 | MCU/总线/时钟/帧/周期 |
 | [14](notes/14_drive-aperture-stabilization.md) | 驱动/光圈/防抖 | 三层模型、推速参数、OIS 协同 |
+| [15](notes/15_literal-pool-constants.md) | 常量池 | 三次收敛到 632 个可信常量 |
 
 ## 数据集（`data/`）
 
@@ -63,6 +64,8 @@
 | [symbol_refs.csv](data/symbol_refs.csv) | 77 | 符号字符串→字面量引用扫描（全 0） |
 | [link_keywords.csv](data/link_keywords.csv) | 442 | 通讯层关键词扫描（442 条命中） |
 | [panasonic_field_sequence.csv](data/panasonic_field_sequence.csv) | 890 | 松下调试字段序列（890 条，驱动三层结构） |
+| [literal_pool_float.csv](data/literal_pool_float.csv) | 632 | 字面量池浮点常量（632 项，可信） |
+| [code_regions.csv](data/code_regions.csv) | 204 | 17 支松下代码区偏移与长度 |
 
 ## 工具（`tools/`）
 
@@ -90,6 +93,8 @@
 | [link_deep.py](tools/link_deep.py) | MCU/寄存器识别与上下文 dump |
 | [link_clock.py](tools/link_clock.py) | 通讯外设标识符提取 |
 | [periph_map.py](tools/periph_map.py) | 外设基址聚类 |
+| [literal_pool.py](tools/literal_pool.py) | 字面量池常量提取（v3） |
+| [code_float_pool.py](tools/code_float_pool.py) | 代码区常量扫描（v2） |
 
 ## 固件库（`firmware/`）
 
