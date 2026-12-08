@@ -36,6 +36,7 @@
 | [15](notes/15_literal-pool-constants.md) | 常量池 | 三次收敛到 632 个可信常量 |
 | [16](notes/16_cross-brand-comparison.md) | 五家横比 | 架构/代码量/61472 跨品牌 |
 | [17](notes/17_focus-sequence-coordination-calibration.md) | 对焦时序/协同/标定 | 完整链路 + VCM 修正 |
+| [18](notes/18_panasonic-base-and-modifiable-sites.md) | 基址确认与可改点 | 松下基址=0x08000000、字段名零引用、首批可改字节 |
 
 ## 数据集（`data/`）
 
@@ -72,6 +73,7 @@
 | [cross_brand_literal.csv](data/cross_brand_literal.csv) | 14 | 跨品牌字面量池常量 |
 | [cross_brand_summary.csv](data/cross_brand_summary.csv) | 7 | 各样本代码字节与常量数 |
 | [leica_string_xref.csv](data/leica_string_xref.csv) | 557 | 徕卡字符串交叉引用（557 条） |
+| [panasonic_modifiable_sites.csv](data/panasonic_modifiable_sites.csv) | 6 | 松下可改点清单（VA/文件偏移/原字节/风险） |
 
 ## 工具（`tools/`）
 
@@ -105,6 +107,8 @@
 | [all_literal.py](tools/all_literal.py) | 跨品牌字面量池提取 |
 | [addr_table_scan.py](tools/addr_table_scan.py) | 地址表扫描（负结果） |
 | [leica_xref.py](tools/leica_xref.py) | 徕卡字符串交叉引用 |
+| [base_confirm.py](tools/base_confirm.py) | 基址对照 + 名字零引用 + 可改点取证 |
+| [cmd_dispatch.py](tools/cmd_dispatch.py) | 命令分发器抽取与区间反汇编 |
 
 ## 固件库（`firmware/`）
 

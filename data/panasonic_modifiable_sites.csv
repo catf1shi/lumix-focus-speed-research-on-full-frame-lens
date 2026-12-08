@@ -1,0 +1,7 @@
+model,va,file_offset,orig_bytes,origmnemonic,meaning,change_hint,risk
+S-E2470,0x08042F70,0x042F70,0F20,"movs r0,#0xf (-> str [r6,#0x10])",请求结构+0x10=15 速度/增益档,改低字节 imm8 提高驱动量,中
+S-E2470,0x08042FD6,0x042FD6,0AF12800,"add.w r0,sl,#0x28",目标位置 = sl+0x28+r8,改 0x28 加大单步步长,中
+S-E2470,0x08042FA0,0x042FA0,0E23,"movs r3,#0xe",命令 0x21 参数 14,试探性调整,低
+S-E2470,0x08042FA2,0x042FA2,0322,"movs r2,#3",命令 0x21 参数 3,—,低
+S-E2470,0x08042FA6,0x042FA6,2120,"movs r0,#0x21",命令码 0x21,不建议改（会串命令）,高
+S-E2470,0x08042F6E,0x042F6E,0225,"movs r5,#2",局部状态=2,—,低
