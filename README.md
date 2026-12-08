@@ -1,130 +1,98 @@
-# L-Mount Lens Firmware Research
+# lumix-focus-speed-research-on-full-frame-lens
 
-**L 卡口镜头侧固件的资料库与基础数据集。**
+**L 卡口镜头侧固件的资料库与基础数据集** —— 面向所有 L 卡口相机固件的逆向开发，
+不绑定机型，用于「相机固件调优 / 镜头固件开发」的镜头侧基础数据。
 
-> 段级解剖与版本差分：`notes/08`、`notes/09`
->
-> **内核级结论（最重要）：`notes/10_rtos-kernel-evidence.md` —— 五家镜头固件跑同一个 μT-Kernel 实时内核，AF 由 CYC 节拍 + DTQ 队列驱动。**
+> 最重要的三篇：**[10 内核级证据](notes/10_rtos-kernel-evidence.md)**（五家跑同一个 μT-Kernel，AF 由 CYC 节拍 + DTQ 队列驱动）、
+> **[11 通信参数](notes/11_comm-params.md)**（身份/能力/位置驱动/校准表四层）、
+> **[08 段级解剖](notes/08_segment-anatomy.md)**（877 段内容分类）。
 
-不绑定任何机身型号。目标是给两类工作提供可复跑的基础数据：
+## 一句话结论
 
-1. **相机固件调优 / 逆向**：机身侧镜头管理、镜头更新流程、厂商分支判定，需要知道镜头包里到底有什么。
-2. **镜头固件开发 / 分析**：每支镜头的固件结构、任务模型、驱动与稳像实现、可反汇编程度。
+- 五家（松下、适马、徕卡、三阳、唯卓仕）共用 `LENS-UPDATE-FILE-SOF:` 容器与 **μT-Kernel 实时内核**。
+- **松下是唯一大规模明文可反汇编**的一家：CODE 占 30.3%，有完整调试符号（140 个真实标识符）。
+- 适马 81.3% 是低熵数据、代码 3.8%；**不是加密也不是压缩**，是原始参数/校准表（LZMA/XZ 2015 个偏移全失败）。
+- 唯卓仕是唯一真密文（ENC 100%），明文只剩容器头与型号串。
+- 适马 1 MB 档：52.3% 字节是跨型号共享的平台骨架，型号差异只占约 48%。
 
-仓库只做**采集、解析、对照、归档**，不提供刷写工具，不涉及任何签名绕过。
+## 笔记索引
 
----
+| # | 主题 | 内容 |
+|---|---|---|
+| [01](notes/01_plf-container.md) | plf 容器格式 | 五家共用的 SOF/EOH 容器、头字段布局 |
+| [02](notes/02_panasonic-oem.md) | 松下原厂 | 型号 ID、任务表、名称锚点 |
+| [03](notes/03_sigma-lmount.md) | 适马 L 卡口 | 型号流水号、尺寸档、抓取路径 |
+| [04](notes/04_other-brands-and-af-implications.md) | 其它品牌与 AF 含义 | 徕卡/三阳/唯卓仕、对焦机制推断 |
+| [05](notes/05_four-brand-plf.md) | 五家 plf 对照 | 五种方言逐字段对照 |
+| [06](notes/06_lens-capability-baseline.md) | 镜头能力基线 | 81 支的能力与结构基线 |
+| [07](notes/07_lens-by-lens.md) | 逐支清单 | 按品牌分表，一支一行 |
+| [08](notes/08_segment-anatomy.md) | 段级解剖 | 877 段、熵/代码密度、五类划分 |
+| [09](notes/09_version-history-and-diff.md) | 版本历史与差分 | 历史版可得性实测、横向差分 |
+| [10](notes/10_rtos-kernel-evidence.md) | 内核级证据 | μT-Kernel、骨架/参数分界、LZMA 否证 |
+| [11](notes/11_comm-params.md) | 通信参数逐支 | 身份/能力/位置驱动/校准表四层 |
 
-## 已收录：81 支镜头固件
+## 数据集（`data/`）
 
-| 品牌 | 条目 | 唯一固件 | 格式 | 版本 | 打包粒度 |
-|---|---|---|---|---|---|
-| Panasonic | 17 | 17 | `.plf` 3 段 | V2.0 全系 | 一镜一包 |
-| Sigma | 61 | 52 | `.plf` 2 段（50）/ 4 段（2） | 各自最新 | 一镜一包 |
-| Leica | 1 | 1 | `.plf` 44 段 | v12 | **全系合包**（17 型号 / 44 条目） |
-| Samyang | 1 | 1 | `.plf` 2 段 | v3.60 | 一镜一包 |
-| Viltrox | 6 | 1 | `.plf` 2 段（加密） | AF 16mm F1.8 L V2.0 | 一镜一包（仅 1 支有 SD 包） |
+| 文件 | 行数 | 内容 |
+|---|---|---|
+| [lens_identity.csv](data/lens_identity.csv) | 81 | 每支的身份三元组（型号ID/名称/结构常量） |
+| [header_byte_matrix.csv](data/header_byte_matrix.csv) | 240 | 头部 0x00–0x2F 逐字节常量矩阵（5 品牌） |
+| [panasonic_param_matrix.csv](data/panasonic_param_matrix.csv) | 17 | 松下 17 支 × 8 参数族命中数 |
+| [symbols_strict.csv](data/symbols_strict.csv) | 259 | 严格过滤的标识符全表（含覆盖型号） |
+| [lens_capability.csv](data/lens_capability.csv) | 81 | 81 支能力基线（22 列） |
+| [lens_full_analysis.csv](data/lens_full_analysis.csv) | 81 | 81 支深度分析（40 列） |
+| [segment_map.csv](data/segment_map.csv) | 877 | 877 段：起止/占比/类别/熵/代码密度 |
+| [segment_profile.csv](data/segment_profile.csv) | 8578 | 8 KB 窗口剖面（8578 行） |
+| [skeleton_map.csv](data/skeleton_map.csv) | 704 | 公共骨架 vs 参数区（704 窗口） |
+| [cross_model_diff.csv](data/cross_model_diff.csv) | 420 | 同档位横向差分（420 桶） |
+| [rtos_evidence.csv](data/rtos_evidence.csv) | 491 | RTOS 证据串（491 条） |
+| [magic_scan.csv](data/magic_scan.csv) | 194 | 17 种容器 magic 扫描结果 |
+| [lzma_test.csv](data/lzma_test.csv) | 62 | LZMA/XZ 解压测试（2015 偏移，全失败） |
+| [comm_symbols.csv](data/comm_symbols.csv) | 65 | 通信关键词命中串 |
+| [feature_matrix.csv](data/feature_matrix.csv) | 81 | 功能关键词 × 逐支矩阵 |
+| [strings_by_lens.csv](data/strings_by_lens.csv) | 25116 | 逐支可打印串（25116 条） |
+| [firmware_tree.csv](data/firmware_tree.csv) | 98 | 固件文件树与尺寸 |
+| [sigma_probe.csv](data/sigma_probe.csv) | 52 | 适马抓取探针记录 |
+| [decompress_report.csv](data/decompress_report.csv) | 80 | zlib 解压否证记录 |
+| [panasonic_inventory.csv](data/panasonic_inventory.csv) | 17 | 松下 17 支清单与型号码 |
 
-五家实测全部是 `LENS-UPDATE-FILE-SOF:` 容器 —— 这是 L 卡口联盟级的镜头固件格式，
-不是某一家私有。
+## 工具（`tools/`）
 
----
-
-## 目录
-
-```
-firmware/<brand>/<model>/<file>     原始官方包，未修改
-notes/NN_<topic>.md                 研究笔记，编号即阅读顺序
-data/lens_capability.csv            每支镜头的能力矩阵（核心数据表）
-data/lens_full_analysis.csv         逐支深度分析（40 列：头字段/段/任务/字符串/熵）
-data/segment_map.csv                段级解剖（877 段：起止/占比/类别/熵/代码密度）
-data/segment_profile.csv            8 KB 窗口剖面（8578 行）
-data/cross_model_diff.csv           同档位横向差分（420 桶）
-data/skeleton_map.csv               公共骨架/参数分界（704 个 4KB 窗口）
-data/rtos_evidence.csv              RTOS 证据串（491 条）
-data/magic_scan.csv                 容器 magic 扫描
-data/lzma_test.csv                  LZMA/XZ 解压测试（2015 偏移全失败）
-data/strings_by_lens.csv            逐支可打印串（25116 条）
-data/firmware_tree.csv|txt          文件清单与目录树
-data/*_probe.csv, sigma_index.json  原始探测结果与型号映射
-tools/*.py                          采集与解析脚本，全部可复跑
-```
-
-品牌目录：`panasonic` / `sigma` / `leica` / `samyang` / `viltrox`。
-型号目录用官方型号名（松下 `S-R2060`，适马 `Art_20mm_F1_4_DG_DN`，徕卡 `SL-Lenses`）。
-
----
-
-## 核心数据表：`data/lens_capability.csv`
-
-每行一支镜头，列只放**从固件本身能直接读出的事实**，不含机身侧推断：
-
-| 列 | 含义 |
+| 脚本 | 用途 |
 |---|---|
-| `bytes` / `segments` / `eoh_off` | 体积、段数、EOH 标记偏移 |
-| `vendor_16` / `f18` | 头部厂商字节与结构常量（区分四方言的关键） |
-| `model_id` | `0x20` 处 u32 BE 型号 ID |
-| `tsk` / `dtq` / `sem` | 可见的 RTOS 任务 / 消息队列 / 信号量符号数量 |
-| `dfd` | `EXP1_TSK`/`EXP2_TSK` 命中数（DFD 双曝光的任务层证据） |
-| `ois` | OIS 任务族命中数 |
-| `bluetooth` | `BLCOM` 任务族命中数（镜头侧蓝牙栈） |
-| `uart` / `spi` | 串行与 SPI 子接口标志 |
-| `segm` | 段内自描述标记 `PSLFDH`/`HDFLSP`/`PSLFDI`/`EOPSLF` |
-| `bx_lr` / `arm64_ret` | ARM32 Thumb 返回 / ARM64 返回指令数（判断架构与是否压缩） |
-| `hi_ent` | 高熵 4 KiB 块数量（压缩/加密区规模） |
-| `name_string` | 固件内置的型号名字串（身份锚点） |
+| [build_repo.py](tools/build_repo.py) | 仓库骨架/清单构建 |
+| [plf_probe.py](tools/plf_probe.py) | plf 头部探针 |
+| [lens_capability.py](tools/lens_capability.py) | 能力基线提取 |
+| [lens_full_analysis.py](tools/lens_full_analysis.py) | 40 列深度分析 |
+| [segment_anatomy.py](tools/segment_anatomy.py) | 熵+代码密度自动分段 |
+| [skeleton_map.py](tools/skeleton_map.py) | 公共骨架投票 |
+| [cross_model_diff.py](tools/cross_model_diff.py) | 同档位逐字节差分 |
+| [rtos_evidence.py](tools/rtos_evidence.py) | RTOS 证据串提取 |
+| [magic_scan.py](tools/magic_scan.py) | 容器 magic 扫描 |
+| [lzma_test.py](tools/lzma_test.py) | LZMA/XZ 解压测试 |
+| [comm_params.py](tools/comm_params.py) | 头部常量/通信符号分析 |
+| [symbols_strict.py](tools/symbols_strict.py) | 严格标识符提取 |
+| [param_matrix.py](tools/param_matrix.py) | 参数族×镜头矩阵 |
+| [feature_matrix.py](tools/feature_matrix.py) | 功能关键词矩阵 |
+| [gen_lens_md.py](tools/gen_lens_md.py) | 由 CSV 生成逐支清单 |
 
-**用法**：查某支镜头是否有 DFD 任务层、是否有稳像任务、代码是否明文可逆，
-直接按 `brand` + `model` 过滤即可。
+## 固件库（`firmware/`）
 
----
+| 品牌 | 型号目录 | .plf 数 | 合计字节 | 路径 |
+|---|---|---|---|---|
+| leica | 1 | 1 | 7,205,527 | [firmware/leica/](firmware/leica/) |
+| panasonic | 17 | 17 | 7,463,624 | [firmware/panasonic/](firmware/panasonic/) |
+| samyang | 1 | 1 | 163,692 | [firmware/samyang/](firmware/samyang/) |
+| sigma | 61 | 61 | 54,596,030 | [firmware/sigma/](firmware/sigma/) |
+| viltrox | 6 | 1 | 333,658 | [firmware/viltrox/](firmware/viltrox/) |
 
-## 十条已证事实
+逐支明细见 [07 逐支清单](notes/07_lens-by-lens.md) 与 [lens_identity.csv](data/lens_identity.csv)。
 
-1. `.plf` 是联盟五家共用容器：松下、适马、三阳、徕卡、唯卓仕首字节与尾标记完全一致。
-2. 容器明文、不加密、不压缩（段 1 可直接反汇编）；解析它不需要密钥。
-3. 五家是同一容器的五种方言：`0x16` = `02 07`（松下）/ `03 07`（适马、三阳）/ `01 07`（徕卡）/
-   `06 07`（唯卓仕）。唯卓仕的 `0x18` 常量与徕卡相同（59915）。
-4. 段数是方言的一部分：松下恒 3、适马 2 或 4、三阳 2、徕卡 44、唯卓仕 2。
-5. 打包粒度两种：一镜一包（松下/适马/三阳）与全系合包（徕卡）。
-6. 松下是唯一在固件里带完整 RTOS 符号的厂商：9 个具名任务（`INITIAL / DATA_LATCH / TRANS / EXP1 / EXP2 / BLCOM / CMD / USER / OIS_TSK`），跨 17 支中的 8 支。
-7. `EXP1_TSK`/`EXP2_TSK` 只出现在松下固件里 → **DFD 双曝光是松下自有实现，不是联盟标准**。
-8. 三阳与适马固件平台同源：`0x16`、`0x18`、段数、EOH、型号 ID 区间逐项吻合。
-9. 镜头 MCU 是 ARM32 / Thumb-2（`0x10038075`、`0x10061A6D` 带 Thumb 位；`bx lr` 普遍存在；`ret` 为 0）。
-10. 型号 ID 编码两家不同：松下用焦距码（`20 60` = 20-60mm），适马/三阳用流水号（`0x25003–0x27801`）。
-11. 唯卓仕在 EOH 后额外写厂商名与型号串：`LENS-UPDATE-FILE-EOH:Viltrox` + `AF 16/1.8 L` + 14 位时间戳
-    `20261123000000`；数据区为密文（`bx_lr` = 5），无任何 RTOS 符号。
+唯卓仕 L 口共 6 支，仅 AF 16mm F1.8 L 提供 SD 卡固件；其余 5 支目录内为 `STATUS.md` 事实表，无固件文件。
 
----
+## 边界
 
-## 已知盲区（写清楚，不假装完整）
-
-- **符号被 strip ≠ 无该硬件**。适马 52 支、三阳 1 支的 `tsk` 全为 0，因此矩阵里它们的
-  `ois` / `bluetooth` 也是 0 —— 但这只代表"固件里看不到符号"，不代表镜头没有防抖或蓝牙。
-  适马 `100-400 DG DN OS`、`70-200 DG DN OS` 显然有 OS，需要靠实物规格、EXIF 或通信抓包补证。
-- 33 支固件 `bx_lr ≤ 10`，代码段疑似压缩/加壳。已对 80 支全量试过 zlib
-  （wbits 15 / -15 / 31 / 47），**全部解压失败**；`78 9C` 的命中更像代码字节而非流头。算法仍未定。
-- 徕卡合包 44 段与"17 个型号"的对应只定位到名字串，段索引表尚未完整解析。
-- `.plf` 头里 `0x18`、`0x1a`、`0x24` 三个字段的语义仍属推测（结构常量 / 镜头族 / 版本）。
-- Viltrox 站内 6 支 L 卡口仅 1 支（16mm F1.8 L）提供 SD 卡 `.plf`，其余 5 支只在电脑客户端内；
-  该站下载走 4 位图形验证码（`Customer/FileDownloadVerifyPass`），只能用浏览器会话取图识别。
-
----
-
-## 复跑
-
-```bash
-python tools/plf_probe.py <dir> <out.csv>     # 容器头 / 符号 / 熵
-python tools/lens_capability.py               # 重建 data/lens_capability.csv
-python tools/harvest_sigma.py                 # 重抓适马（详情页 → 许可片段 → 直链）
-python tools/build_repo.py                    # 重建品牌/型号目录树
-```
-
-各厂商的确切抓取路径记录在 `notes/` 与 `firmware/<brand>/README.md` 里。
-
----
-
-## 合法性
-
-所有固件均为厂商公开发布的官方更新包，仅用于互操作研究与本地设备分析。
-仓库不提供刷写工具、不提供绕过签名的办法。刷写请走厂商官方流程。
+- 不含任何来自厂商私有接口的数据：不使用他人设备序列号、不做旁路、不冒用身份。
+- 全部素材来自公开下载渠道（官网、公开 CDN、公开下载页）。
+- 熵/代码密度为启发式指标，只用于判断“可读性”，不用于量化“功能占比”。
+- 符号存在 ≠ 功能存在：没带调试串的构建（strip）会让某族参数“看不见”，见 [11](notes/11_comm-params.md) 第 5 节。

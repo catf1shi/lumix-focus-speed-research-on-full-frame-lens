@@ -1,0 +1,146 @@
+import os, csv, io
+
+R = r"C:\Users\ni\Doubao\chats\2026-12-07\new-chat-10\repo_lens_focus\lumix-focus-speed-research-on-full-frame-lens"
+
+def rows(p):
+    try:
+        with open(p, encoding='utf-8-sig') as f:
+            return sum(1 for _ in csv.reader(f)) - 1
+    except Exception:
+        return None
+
+NOTES = [
+    ("01", "plf 容器格式", "notes/01_plf-container.md", "五家共用的 SOF/EOH 容器、头字段布局"),
+    ("02", "松下原厂", "notes/02_panasonic-oem.md", "型号 ID、任务表、名称锚点"),
+    ("03", "适马 L 卡口", "notes/03_sigma-lmount.md", "型号流水号、尺寸档、抓取路径"),
+    ("04", "其它品牌与 AF 含义", "notes/04_other-brands-and-af-implications.md", "徕卡/三阳/唯卓仕、对焦机制推断"),
+    ("05", "五家 plf 对照", "notes/05_four-brand-plf.md", "五种方言逐字段对照"),
+    ("06", "镜头能力基线", "notes/06_lens-capability-baseline.md", "81 支的能力与结构基线"),
+    ("07", "逐支清单", "notes/07_lens-by-lens.md", "按品牌分表，一支一行"),
+    ("08", "段级解剖", "notes/08_segment-anatomy.md", "877 段、熵/代码密度、五类划分"),
+    ("09", "版本历史与差分", "notes/09_version-history-and-diff.md", "历史版可得性实测、横向差分"),
+    ("10", "内核级证据", "notes/10_rtos-kernel-evidence.md", "μT-Kernel、骨架/参数分界、LZMA 否证"),
+    ("11", "通信参数逐支", "notes/11_comm-params.md", "身份/能力/位置驱动/校准表四层"),
+]
+
+DATA = [
+    ("lens_identity.csv", "每支的身份三元组（型号ID/名称/结构常量）"),
+    ("header_byte_matrix.csv", "头部 0x00–0x2F 逐字节常量矩阵（5 品牌）"),
+    ("panasonic_param_matrix.csv", "松下 17 支 × 8 参数族命中数"),
+    ("symbols_strict.csv", "严格过滤的标识符全表（含覆盖型号）"),
+    ("lens_capability.csv", "81 支能力基线（22 列）"),
+    ("lens_full_analysis.csv", "81 支深度分析（40 列）"),
+    ("segment_map.csv", "877 段：起止/占比/类别/熵/代码密度"),
+    ("segment_profile.csv", "8 KB 窗口剖面（8578 行）"),
+    ("skeleton_map.csv", "公共骨架 vs 参数区（704 窗口）"),
+    ("cross_model_diff.csv", "同档位横向差分（420 桶）"),
+    ("rtos_evidence.csv", "RTOS 证据串（491 条）"),
+    ("magic_scan.csv", "17 种容器 magic 扫描结果"),
+    ("lzma_test.csv", "LZMA/XZ 解压测试（2015 偏移，全失败）"),
+    ("comm_symbols.csv", "通信关键词命中串"),
+    ("feature_matrix.csv", "功能关键词 × 逐支矩阵"),
+    ("strings_by_lens.csv", "逐支可打印串（25116 条）"),
+    ("firmware_tree.csv", "固件文件树与尺寸"),
+    ("sigma_probe.csv", "适马抓取探针记录"),
+    ("decompress_report.csv", "zlib 解压否证记录"),
+    ("panasonic_inventory.csv", "松下 17 支清单与型号码"),
+]
+
+TOOLS = [
+    ("build_repo.py", "仓库骨架/清单构建"),
+    ("plf_probe.py", "plf 头部探针"),
+    ("lens_capability.py", "能力基线提取"),
+    ("lens_full_analysis.py", "40 列深度分析"),
+    ("segment_anatomy.py", "熵+代码密度自动分段"),
+    ("skeleton_map.py", "公共骨架投票"),
+    ("cross_model_diff.py", "同档位逐字节差分"),
+    ("rtos_evidence.py", "RTOS 证据串提取"),
+    ("magic_scan.py", "容器 magic 扫描"),
+    ("lzma_test.py", "LZMA/XZ 解压测试"),
+    ("comm_params.py", "头部常量/通信符号分析"),
+    ("symbols_strict.py", "严格标识符提取"),
+    ("param_matrix.py", "参数族×镜头矩阵"),
+    ("feature_matrix.py", "功能关键词矩阵"),
+    ("gen_lens_md.py", "由 CSV 生成逐支清单"),
+]
+
+def fw_summary():
+    root = os.path.join(R, 'firmware')
+    out = []
+    for b in sorted(os.listdir(root)):
+        bd = os.path.join(root, b)
+        if not os.path.isdir(bd): continue
+        dirs = [d for d in os.listdir(bd) if os.path.isdir(os.path.join(bd, d))]
+        plfs = 0
+        size = 0
+        for dp, _, fs in os.walk(bd):
+            for f in fs:
+                if f.lower().endswith('.plf'):
+                    plfs += 1
+                    size += os.path.getsize(os.path.join(dp, f))
+        out.append((b, len(dirs), plfs, size, f'firmware/{b}'))
+    return out
+
+md = []
+A = md.append
+A("# lumix-focus-speed-research-on-full-frame-lens")
+A("")
+A("**L 卡口镜头侧固件的资料库与基础数据集** —— 面向所有 L 卡口相机固件的逆向开发，")
+A("不绑定机型，用于「相机固件调优 / 镜头固件开发」的镜头侧基础数据。")
+A("")
+A("> 最重要的三篇：**[10 内核级证据](notes/10_rtos-kernel-evidence.md)**（五家跑同一个 μT-Kernel，AF 由 CYC 节拍 + DTQ 队列驱动）、")
+A("> **[11 通信参数](notes/11_comm-params.md)**（身份/能力/位置驱动/校准表四层）、")
+A("> **[08 段级解剖](notes/08_segment-anatomy.md)**（877 段内容分类）。")
+A("")
+A("## 一句话结论")
+A("")
+A("- 五家（松下、适马、徕卡、三阳、唯卓仕）共用 `LENS-UPDATE-FILE-SOF:` 容器与 **μT-Kernel 实时内核**。")
+A("- **松下是唯一大规模明文可反汇编**的一家：CODE 占 30.3%，有完整调试符号（140 个真实标识符）。")
+A("- 适马 81.3% 是低熵数据、代码 3.8%；**不是加密也不是压缩**，是原始参数/校准表（LZMA/XZ 2015 个偏移全失败）。")
+A("- 唯卓仕是唯一真密文（ENC 100%），明文只剩容器头与型号串。")
+A("- 适马 1 MB 档：52.3% 字节是跨型号共享的平台骨架，型号差异只占约 48%。")
+A("")
+A("## 笔记索引")
+A("")
+A("| # | 主题 | 内容 |")
+A("|---|---|---|")
+for n, t, p, d in NOTES:
+    A(f"| [{n}]({p}) | {t} | {d} |")
+A("")
+A("## 数据集（`data/`）")
+A("")
+A("| 文件 | 行数 | 内容 |")
+A("|---|---|---|")
+for f, d in DATA:
+    n = rows(os.path.join(R, 'data', f))
+    A(f"| [{f}](data/{f}) | {n if n is not None else '-'} | {d} |")
+A("")
+A("## 工具（`tools/`）")
+A("")
+A("| 脚本 | 用途 |")
+A("|---|---|")
+for f, d in TOOLS:
+    A(f"| [{f}](tools/{f}) | {d} |")
+A("")
+A("## 固件库（`firmware/`）")
+A("")
+A("| 品牌 | 型号目录 | .plf 数 | 合计字节 | 路径 |")
+A("|---|---|---|---|---|")
+for b, nd, np, sz, p in fw_summary():
+    A(f"| {b} | {nd} | {np} | {sz:,} | [{p}/]({p}/) |")
+A("")
+A("逐支明细见 [07 逐支清单](notes/07_lens-by-lens.md) 与 [lens_identity.csv](data/lens_identity.csv)。")
+A("")
+A("唯卓仕 L 口共 6 支，仅 AF 16mm F1.8 L 提供 SD 卡固件；其余 5 支目录内为 `STATUS.md` 事实表，无固件文件。")
+A("")
+A("## 边界")
+A("")
+A("- 不含任何来自厂商私有接口的数据：不使用他人设备序列号、不做旁路、不冒用身份。")
+A("- 全部素材来自公开下载渠道（官网、公开 CDN、公开下载页）。")
+A("- 熵/代码密度为启发式指标，只用于判断“可读性”，不用于量化“功能占比”。")
+A("- 符号存在 ≠ 功能存在：没带调试串的构建（strip）会让某族参数“看不见”，见 [11](notes/11_comm-params.md) 第 5 节。")
+A("")
+
+io.open(os.path.join(R, "README.md"), "w", encoding="utf-8", newline="\n").write("\n".join(md))
+print("README written, lines:", len(md))
+print("\n".join(md[:14]))

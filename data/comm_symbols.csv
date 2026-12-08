@@ -1,0 +1,66 @@
+﻿brand,keyword,symbol,count
+leica,CAMERA,6LEICA CAMERA AG     ,8
+leica,CAMERA,LEICA CAMERA AG     ,8
+leica,CMD,A)B;CMD_EqF,1
+leica,I2C,"Error: I2C lock taken, bus is busy.",1
+leica,I2C,26TCA6416_I2CLockedException,1
+leica,I2C,I2C Locked Exception,1
+leica,LENS,LENS-UPDATE-FILE-SOF:,1
+leica,LENS,LENS-UPDATE-FILE-EOH:,1
+leica,SPI,SPI_Device with falling phase isn't implemented,1
+leica,SPI,Available SPI Commands are 'flashid',1
+leica,SPI,"Error: SPI lock taken, bus is busy.",1
+leica,SPI,21TX03_SPI_Master_error,1
+panasonic,DTQ,DATA_LATCH_DTQ,8
+panasonic,FLG,SPI_SUBFI_FLG,8
+panasonic,LATCH,DATA_LATCH_TSK,8
+panasonic,LATCH,DATA_LATCH_DTQ,8
+panasonic,LENS,LENS-UPDATE-FILE-SOF:,17
+panasonic,LENS,LENS-UPDATE-FILE-EOH:PSLFDH,17
+panasonic,OIS,OISPwAdjAdjSet,10
+panasonic,OIS,ChkOISTYmode,10
+panasonic,OIS,OISLinAjActSet,10
+panasonic,OIS,OISSinglActSet,10
+panasonic,OIS,ItunOIS_Gain_tbl,10
+panasonic,OIS,OISAngleData,10
+panasonic,OIS,JtunOIS_Angle_tbl,10
+panasonic,OIS,OISAngleData2,10
+panasonic,OIS,^tunOIS_Angle_tbl_Mov,10
+panasonic,OIS,OISGainData,5
+panasonic,SEM,SEM_MS_SUBFI,8
+panasonic,SEM,SEM_MS_SUBO,8
+panasonic,SPI,SPI_SUBFI_FLG,8
+panasonic,SUB,SEM_MS_SUBFI,8
+panasonic,SUB,SEM_MS_SUBO,8
+panasonic,SUB,SPI_SUBFI_FLG,8
+panasonic,TSK,INITIAL_TSK,8
+panasonic,TSK,DATA_LATCH_TSK,8
+samyang,CMD," FW Update CMD , Final Address %x , %x , Size : %d !! ",1
+samyang,COM, Zoom Tracking T-W COMP [%d] = %d ,1
+samyang,LENS,LENS-UPDATE-FILE-SOF:,1
+samyang,LENS,9LENS-UPDATE-FILE-EOH:H^,1
+sigma,CMD,A)B;CMD_EqF,2
+sigma,LENS,LENS-UPDATE-FILE-SOF:,61
+sigma,LENS,LENS-UPDATE-FILE-EOH:,37
+sigma,LENS,OLENS-UPDATE-FILE-EOH:,2
+sigma,LENS,-LENS-UPDATE-FILE-EOH:,2
+sigma,LENS,QaLENS-UPDATE-FILE-EOH:,2
+sigma,LENS,%LENS-UPDATE-FILE-EOH:,2
+sigma,LENS,!LENS-UPDATE-FILE-EOH:,1
+sigma,LENS,LLENS-UPDATE-FILE-EOH:,1
+sigma,LENS,oLENS-UPDATE-FILE-EOH:,1
+sigma,LENS,XLENS-UPDATE-FILE-EOH:,1
+sigma,LENS,McLENS-UPDATE-FILE-EOH:,1
+sigma,LENS,Q>LENS-UPDATE-FILE-EOH:,1
+sigma,LENS,ILENS-UPDATE-FILE-EOH:,1
+sigma,LENS,TLENS-UPDATE-FILE-EOH:,1
+sigma,LENS,GDLENS-UPDATE-FILE-EOH:,1
+sigma,LENS,`LENS-UPDATE-FILE-EOH:,1
+sigma,LENS,a.RLENS-UPDATE-FILE-EOH:,1
+sigma,LENS,Rq/LENS-UPDATE-FILE-EOH:,1
+sigma,LENS,<LENS-UPDATE-FILE-EOH:,1
+sigma,LENS,+LENS-UPDATE-FILE-EOH:,1
+sigma,LENS,7LENS-UPDATE-FILE-EOH:,1
+sigma,LENS,",+LENS-UPDATE-FILE-EOH:",1
+viltrox,LENS,LENS-UPDATE-FILE-SOF:,1
+viltrox,LENS,LENS-UPDATE-FILE-EOH:Viltrox,1
