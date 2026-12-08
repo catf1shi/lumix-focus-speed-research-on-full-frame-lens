@@ -77,3 +77,41 @@ CDN 命名规律是 `<焦距>L-Mount_Firmware.plf`，按此猜过 14L/20L/24L/28
 Viltrox 的 L 卡口镜头侧公开固件，全网只到 1 支（16mm F1.8 L）。想要其余 5 支只有两条路：
 运行客户端（需插镜头）抓下载流量，或逆客户端取它的固件下载 API —— 后者不需要镜头，
 但需要安装并分析客户端程序。
+
+
+## 8. 电脑客户端逆查（2026-12）
+
+官方 Windows 包：Google Drive `1e4LvqjZUAxrRjDA681s2CImcWH4I21qX`（页面 `pages/download-center-1` 的 Win 按钮），
+28,933,707 B，**普通 ZIP**，内含 `Viltrox lens V1.1.5/`，Qt5（不是 Electron）。
+
+主程序 `Viltrox Lens.exe`（3,196,608 B）里能直接读到的常量：
+
+```
+https://api.ly-lens.com/lylens/pc          ← API base
+/v1/device/usb      ?sn=                   ← 按镜头 HID 序列号查
+/v1/firmware/latest/version  ?model=       ← 按型号查最新版本
+字段：code / data / vendor / model / nickname / img / dat / version / camera_version / content
+U 盘模式文件名：/Fw.dat、/DeviceInformation.txt
+版本号正则：^v(\d+)\.(\d+)(beta(\d+))?$ ，以 V / BETA 前缀区分正式与测试版
+```
+
+匿名实测结果：
+
+| 请求 | 响应 |
+|---|---|
+| `GET /lylens/pc/v1/device/usb?sn=<任意>` | `{"code":9996,"msg":"参数异常"}`（sn 空时为 `msg:"sn"`） |
+| `GET /lylens/pc/v1/firmware/latest/version?model=<任意>` | `{"code":500,"msg":"Cannot read properties of undefined (reading 'toUpperCase')"}` |
+| `POST` 同路径 | 404（只开 GET） |
+| `https://api.ly-lens.com/` | nginx 默认页 |
+
+结论：这个分发后端是**按镜头身份鉴权**的 —— `sn` 必须是库里存在的真实镜头序列号，
+`model` 也不是官网写的 “AF 16/1.8 L” 那种展示名。没有镜头就拿不到 SN，
+所以客户端里那 5 支 Air L 的固件，靠“装客户端、不插镜头”这条路走不通。
+
+`dat` / `content` 字段说明固件是以数据或地址形式下发的，一旦有真实 SN，单个请求即可取到对应 `.plf`。
+
+## 9. 已知的边界
+
+- L 卡口公开可得：**1 支**（16mm F1.8 L V2.0，两个渠道同一 MD5）。
+- 其余 5 支：仅客户端，且接口要真实 SN。
+- 因此“L 卡口全量”在 Viltrox 这一家只到 1/6，这个缺口是厂商设计决定的，不是抓取能力问题。
