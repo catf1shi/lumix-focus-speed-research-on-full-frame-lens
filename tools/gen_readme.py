@@ -23,6 +23,7 @@ NOTES = [
     ("11", "通信参数逐支", "notes/11_comm-params.md", "身份/能力/位置驱动/校准表四层"),
     ("12", "开发优化清单", "notes/12_dev-optimization-checklist.md", "19 个调参项、优化抓手、先验证再改"),
     ("13", "通讯链路层", "notes/13_comm-link-layer.md", "MCU/总线/时钟/帧/周期"),
+    ("14", "驱动/光圈/防抖", "notes/14_drive-aperture-stabilization.md", "三层模型、推速参数、OIS 协同"),
 ]
 
 DATA = [
@@ -50,6 +51,7 @@ DATA = [
     ("param_values.csv", "跨型号同名数值（116 项，含噪声，仅作线索）"),
     ("symbol_refs.csv", "符号字符串→字面量引用扫描（全 0）"),
     ("link_keywords.csv", "通讯层关键词扫描（442 条命中）"),
+    ("panasonic_field_sequence.csv", "松下调试字段序列（890 条，驱动三层结构）"),
 ]
 
 TOOLS = [
