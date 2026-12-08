@@ -21,6 +21,7 @@ NOTES = [
     ("09", "版本历史与差分", "notes/09_version-history-and-diff.md", "历史版可得性实测、横向差分"),
     ("10", "内核级证据", "notes/10_rtos-kernel-evidence.md", "μT-Kernel、骨架/参数分界、LZMA 否证"),
     ("11", "通信参数逐支", "notes/11_comm-params.md", "身份/能力/位置驱动/校准表四层"),
+    ("12", "开发优化清单", "notes/12_dev-optimization-checklist.md", "19 个调参项、优化抓手、先验证再改"),
 ]
 
 DATA = [
@@ -44,6 +45,9 @@ DATA = [
     ("sigma_probe.csv", "适马抓取探针记录"),
     ("decompress_report.csv", "zlib 解压否证记录"),
     ("panasonic_inventory.csv", "松下 17 支清单与型号码"),
+    ("tuning_items.csv", "调参项字典解析（9690 条记录，19 项 TUNING）"),
+    ("param_values.csv", "跨型号同名数值（116 项，含噪声，仅作线索）"),
+    ("symbol_refs.csv", "符号字符串→字面量引用扫描（全 0）"),
 ]
 
 TOOLS = [
@@ -62,6 +66,9 @@ TOOLS = [
     ("param_matrix.py", "参数族×镜头矩阵"),
     ("feature_matrix.py", "功能关键词矩阵"),
     ("gen_lens_md.py", "由 CSV 生成逐支清单"),
+    ("tuning_dict.py", "出厂调参项字典解析"),
+    ("param_values.py", "跨型号参数数值对比"),
+    ("symbol_refs.py", "符号→字面量引用扫描"),
 ]
 
 def fw_summary():
