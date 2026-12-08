@@ -2,7 +2,9 @@
 
 **L 卡口镜头侧固件的资料库与基础数据集。**
 
-> 段级解剖与版本差分：`notes/08_segment-anatomy.md`、`notes/09_version-history-and-diff.md`
+> 段级解剖与版本差分：`notes/08`、`notes/09`
+>
+> **内核级结论（最重要）：`notes/10_rtos-kernel-evidence.md` —— 五家镜头固件跑同一个 μT-Kernel 实时内核，AF 由 CYC 节拍 + DTQ 队列驱动。**
 
 不绑定任何机身型号。目标是给两类工作提供可复跑的基础数据：
 
@@ -38,6 +40,11 @@ data/lens_full_analysis.csv         逐支深度分析（40 列：头字段/段/
 data/segment_map.csv                段级解剖（877 段：起止/占比/类别/熵/代码密度）
 data/segment_profile.csv            8 KB 窗口剖面（8578 行）
 data/cross_model_diff.csv           同档位横向差分（420 桶）
+data/skeleton_map.csv               公共骨架/参数分界（704 个 4KB 窗口）
+data/rtos_evidence.csv              RTOS 证据串（491 条）
+data/magic_scan.csv                 容器 magic 扫描
+data/lzma_test.csv                  LZMA/XZ 解压测试（2015 偏移全失败）
+data/strings_by_lens.csv            逐支可打印串（25116 条）
 data/firmware_tree.csv|txt          文件清单与目录树
 data/*_probe.csv, sigma_index.json  原始探测结果与型号映射
 tools/*.py                          采集与解析脚本，全部可复跑

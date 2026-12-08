@@ -78,3 +78,13 @@
 
 当前仓库能做的是前两层：结构对齐已经做完（本篇 + `notes/08`），
 语义对齐要等第 1 或第 2 条落地。
+
+---
+
+## 5. 补测（2026-12-09）：LZMA/XZ 也否证，且加密假设被排除
+
+- 全库 17 种容器 magic 扫描（`tools/magic_scan.py`→`data/magic_scan.csv`）：命中都落在代码区，数据区没有连续块头。
+- 2,015 个候选偏移逐一试 `lzma.decompress`（FORMAT_ALONE / XZ / AUTO）：成功 **0** 个（`data/lzma_test.csv`）。
+- 与“同档成员 46.9–52.3% 字节完全相同”对照：真加密不可能同率高 ⇒ 适马高熵区是**原始参数/表数据**，不是加密也不是压缩。
+
+详见 `notes/10_rtos-kernel-evidence.md`。

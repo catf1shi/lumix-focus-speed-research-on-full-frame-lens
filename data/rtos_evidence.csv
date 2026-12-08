@@ -1,0 +1,492 @@
+﻿brand,file,offset,string
+leica,SLLens12.plf,232308, constraint handler: bad 
+leica,SLLens12.plf,281337,D:\Jenkins\MAX-Prime-FW\release%2F18.3\src\Application\Scheduler\HighSpeedScheduler.cpp
+leica,SLLens12.plf,296808,Err_HighSpeedScheduler_CfgPtrNULLLDAFR
+leica,SLLens12.plf,633944,)4PADYI'LDAFR
+leica,SLLens12.plf,1474615,)4PADYI0@
+leica,SLLens12.plf,2813483,fix_memorypool
+leica,SLLens12.plf,2813499,cyclichandler
+leica,SLLens12.plf,2813515,alarmhandler
+leica,SLLens12.plf,2814463,Push any key to shutdown the micro T-Kernel.
+leica,SLLens12.plf,3305811,fix_memorypool
+leica,SLLens12.plf,3306819,Push any key to shutdown the micro T-Kernel.
+leica,SLLens12.plf,3724810,fix_memorypool
+leica,SLLens12.plf,3724825,cyclichandler
+leica,SLLens12.plf,3724839,alarmhandler
+leica,SLLens12.plf,3724879,Push any key to shutdown the micro T-Kernel.
+leica,SLLens12.plf,4717060,micro T-Kernel Version 1.01.01
+leica,SLLens12.plf,4717347,init_task can not started
+leica,SLLens12.plf,4717451,fix_memorypool
+leica,SLLens12.plf,4718527,Push any key to shutdown the micro T-Kernel.
+leica,SLLens12.plf,5329526,fix_memorypool
+leica,SLLens12.plf,5329541,cyclichandler
+leica,SLLens12.plf,5329555,alarmhandler
+leica,SLLens12.plf,5329595,Push any key to shutdown the micro T-Kernel.
+leica,SLLens12.plf,6336738,fix_memorypool
+leica,SLLens12.plf,6336753,cyclichandler
+leica,SLLens12.plf,6336767,alarmhandler
+leica,SLLens12.plf,6336807,Push any key to shutdown the micro T-Kernel.
+panasonic,4006V020.plf,110576,INITIAL_TSK
+panasonic,4006V020.plf,110588,DATA_LATCH_TSK
+panasonic,4006V020.plf,110604,TRANS_TSK
+panasonic,4006V020.plf,110616,EXP1_TSK
+panasonic,4006V020.plf,110628,EXP2_TSK
+panasonic,4006V020.plf,110640,BLCOM_TSK
+panasonic,4006V020.plf,110652,CMD_TSK
+panasonic,4006V020.plf,110660,USER_TSK
+panasonic,4006V020.plf,110672,OIS_TSK
+panasonic,4006V020.plf,110680,SEM_MS_SUBFI
+panasonic,4006V020.plf,110696,SEM_MS_SUBO
+panasonic,4006V020.plf,110708,USER_FLG
+panasonic,4006V020.plf,110736,UART_FLG
+panasonic,4006V020.plf,110748,OIS_FLG
+panasonic,4006V020.plf,110756,EXP1_FLG
+panasonic,4006V020.plf,110768,EXP2_FLG
+panasonic,4006V020.plf,110780,TRANS_FLG
+panasonic,4006V020.plf,110792,SPI_SUBFI_FLG
+panasonic,4006V020.plf,110808,BLCOM_DTQ
+panasonic,4006V020.plf,110820,CMD_DTQ
+panasonic,4006V020.plf,110828,OIS_DTQ
+panasonic,4006V020.plf,110836,DATA_LATCH_DTQ
+panasonic,4006V020.plf,110852,USER_CYC
+panasonic,4006V020.plf,110864,OIS_CYC
+panasonic,4008V020.plf,2019,)4PADYI0@
+panasonic,4008V020.plf,315808,INITIAL_TSK
+panasonic,4008V020.plf,315820,DATA_LATCH_TSK
+panasonic,4008V020.plf,315836,TRANS_TSK
+panasonic,4008V020.plf,315848,EXP1_TSK
+panasonic,4008V020.plf,315860,EXP2_TSK
+panasonic,4008V020.plf,315872,BLCOM_TSK
+panasonic,4008V020.plf,315884,CMD_TSK
+panasonic,4008V020.plf,315892,USER_TSK
+panasonic,4008V020.plf,315904,OIS_TSK
+panasonic,4008V020.plf,315912,SEM_MS_SUBFI
+panasonic,4008V020.plf,315928,SEM_MS_SUBO
+panasonic,4008V020.plf,315940,USER_FLG
+panasonic,4008V020.plf,315968,UART_FLG
+panasonic,4008V020.plf,315980,OIS_FLG
+panasonic,4008V020.plf,315988,EXP1_FLG
+panasonic,4008V020.plf,316000,EXP2_FLG
+panasonic,4008V020.plf,316012,TRANS_FLG
+panasonic,4008V020.plf,316024,SPI_SUBFI_FLG
+panasonic,4008V020.plf,316040,BLCOM_DTQ
+panasonic,4008V020.plf,316052,CMD_DTQ
+panasonic,4008V020.plf,316060,OIS_DTQ
+panasonic,4008V020.plf,316068,DATA_LATCH_DTQ
+panasonic,4008V020.plf,316084,USER_CYC
+panasonic,4008V020.plf,316096,OIS_CYC
+panasonic,4008V020.plf,576972,ACYCd 
+panasonic,4007V020.plf,109856,INITIAL_TSK
+panasonic,4007V020.plf,109868,DATA_LATCH_TSK
+panasonic,4007V020.plf,109884,TRANS_TSK
+panasonic,4007V020.plf,109896,EXP1_TSK
+panasonic,4007V020.plf,109908,EXP2_TSK
+panasonic,4007V020.plf,109920,BLCOM_TSK
+panasonic,4007V020.plf,109932,CMD_TSK
+panasonic,4007V020.plf,109940,USER_TSK
+panasonic,4007V020.plf,109952,OIS_TSK
+panasonic,4007V020.plf,109960,SEM_MS_SUBFI
+panasonic,4007V020.plf,109976,SEM_MS_SUBO
+panasonic,4007V020.plf,109988,USER_FLG
+panasonic,4007V020.plf,110016,UART_FLG
+panasonic,4007V020.plf,110028,OIS_FLG
+panasonic,4007V020.plf,110036,EXP1_FLG
+panasonic,4007V020.plf,110048,EXP2_FLG
+panasonic,4007V020.plf,110060,TRANS_FLG
+panasonic,4007V020.plf,110072,SPI_SUBFI_FLG
+panasonic,4007V020.plf,110088,BLCOM_DTQ
+panasonic,4007V020.plf,110100,CMD_DTQ
+panasonic,4007V020.plf,110108,OIS_DTQ
+panasonic,4007V020.plf,110116,DATA_LATCH_DTQ
+panasonic,4007V020.plf,110132,USER_CYC
+panasonic,4007V020.plf,110144,OIS_CYC
+panasonic,4001V020.plf,2022,)4PADYI0@
+panasonic,4001V020.plf,179152,INITIAL_TSK
+panasonic,4001V020.plf,179164,DATA_LATCH_TSK
+panasonic,4001V020.plf,179180,TRANS_TSK
+panasonic,4001V020.plf,179192,EXP1_TSK
+panasonic,4001V020.plf,179204,EXP2_TSK
+panasonic,4001V020.plf,179216,BLCOM_TSK
+panasonic,4001V020.plf,179228,CMD_TSK
+panasonic,4001V020.plf,179236,USER_TSK
+panasonic,4001V020.plf,179248,OIS_TSK
+panasonic,4001V020.plf,179256,SEM_MS_SUBFI
+panasonic,4001V020.plf,179272,SEM_MS_SUBO
+panasonic,4001V020.plf,179284,USER_FLG
+panasonic,4001V020.plf,179312,UART_FLG
+panasonic,4001V020.plf,179324,OIS_FLG
+panasonic,4001V020.plf,179332,EXP1_FLG
+panasonic,4001V020.plf,179344,EXP2_FLG
+panasonic,4001V020.plf,179356,TRANS_FLG
+panasonic,4001V020.plf,179368,SPI_SUBFI_FLG
+panasonic,4001V020.plf,179384,BLCOM_DTQ
+panasonic,4001V020.plf,179396,CMD_DTQ
+panasonic,4001V020.plf,179404,OIS_DTQ
+panasonic,4001V020.plf,179412,DATA_LATCH_DTQ
+panasonic,4001V020.plf,179428,USER_CYC
+panasonic,4001V020.plf,179440,OIS_CYC
+panasonic,4001V020.plf,331668,ACYCd 
+panasonic,4014V020.plf,2155,)4PADYI0@
+panasonic,4014V020.plf,327496,INITIAL_TSK
+panasonic,4014V020.plf,327508,DATA_LATCH_TSK
+panasonic,4014V020.plf,327524,TRANS_TSK
+panasonic,4014V020.plf,327536,EXP1_TSK
+panasonic,4014V020.plf,327548,EXP2_TSK
+panasonic,4014V020.plf,327560,BLCOM_TSK
+panasonic,4014V020.plf,327572,CMD_TSK
+panasonic,4014V020.plf,327580,USER_TSK
+panasonic,4014V020.plf,327592,OIS_TSK
+panasonic,4014V020.plf,327600,SEM_MS_SUBFI
+panasonic,4014V020.plf,327616,SEM_MS_SUBO
+panasonic,4014V020.plf,327628,USER_FLG
+panasonic,4014V020.plf,327640,UART_FLG
+panasonic,4014V020.plf,327668,OIS_FLG
+panasonic,4014V020.plf,327676,EXP1_FLG
+panasonic,4014V020.plf,327688,EXP2_FLG
+panasonic,4014V020.plf,327700,TRANS_FLG
+panasonic,4014V020.plf,327712,SPI_SUBFI_FLG
+panasonic,4014V020.plf,327728,BLCOM_DTQ
+panasonic,4014V020.plf,327740,CMD_DTQ
+panasonic,4014V020.plf,327748,OIS_DTQ
+panasonic,4014V020.plf,327756,DATA_LATCH_DTQ
+panasonic,4014V020.plf,327772,USER_CYC
+panasonic,4014V020.plf,327784,OIS_CYC
+panasonic,4014V020.plf,517438,ACYCd 
+panasonic,4002V020.plf,2022,)4PADYI0@
+panasonic,4002V020.plf,195136,INITIAL_TSK
+panasonic,4002V020.plf,195148,DATA_LATCH_TSK
+panasonic,4002V020.plf,195164,TRANS_TSK
+panasonic,4002V020.plf,195176,EXP1_TSK
+panasonic,4002V020.plf,195188,EXP2_TSK
+panasonic,4002V020.plf,195200,BLCOM_TSK
+panasonic,4002V020.plf,195212,CMD_TSK
+panasonic,4002V020.plf,195220,USER_TSK
+panasonic,4002V020.plf,195232,OIS_TSK
+panasonic,4002V020.plf,195240,SEM_MS_SUBFI
+panasonic,4002V020.plf,195256,SEM_MS_SUBO
+panasonic,4002V020.plf,195268,USER_FLG
+panasonic,4002V020.plf,195296,UART_FLG
+panasonic,4002V020.plf,195308,OIS_FLG
+panasonic,4002V020.plf,195316,EXP1_FLG
+panasonic,4002V020.plf,195328,EXP2_FLG
+panasonic,4002V020.plf,195340,TRANS_FLG
+panasonic,4002V020.plf,195352,SPI_SUBFI_FLG
+panasonic,4002V020.plf,195368,BLCOM_DTQ
+panasonic,4002V020.plf,195380,CMD_DTQ
+panasonic,4002V020.plf,195388,OIS_DTQ
+panasonic,4002V020.plf,195396,DATA_LATCH_DTQ
+panasonic,4002V020.plf,195412,USER_CYC
+panasonic,4002V020.plf,195424,OIS_CYC
+panasonic,4002V020.plf,377800,ACYCd 
+panasonic,400DV020.plf,2155,)4PADYI0@
+panasonic,400DV020.plf,325696,INITIAL_TSK
+panasonic,400DV020.plf,325708,DATA_LATCH_TSK
+panasonic,400DV020.plf,325724,TRANS_TSK
+panasonic,400DV020.plf,325736,EXP1_TSK
+panasonic,400DV020.plf,325748,EXP2_TSK
+panasonic,400DV020.plf,325760,BLCOM_TSK
+panasonic,400DV020.plf,325772,CMD_TSK
+panasonic,400DV020.plf,325780,USER_TSK
+panasonic,400DV020.plf,325792,OIS_TSK
+panasonic,400DV020.plf,325800,SEM_MS_SUBFI
+panasonic,400DV020.plf,325816,SEM_MS_SUBO
+panasonic,400DV020.plf,325828,USER_FLG
+panasonic,400DV020.plf,325856,UART_FLG
+panasonic,400DV020.plf,325868,OIS_FLG
+panasonic,400DV020.plf,325876,EXP1_FLG
+panasonic,400DV020.plf,325888,EXP2_FLG
+panasonic,400DV020.plf,325900,TRANS_FLG
+panasonic,400DV020.plf,325912,SPI_SUBFI_FLG
+panasonic,400DV020.plf,325928,BLCOM_DTQ
+panasonic,400DV020.plf,325940,CMD_DTQ
+panasonic,400DV020.plf,325948,OIS_DTQ
+panasonic,400DV020.plf,325956,DATA_LATCH_DTQ
+panasonic,400DV020.plf,325972,USER_CYC
+panasonic,400DV020.plf,325984,OIS_CYC
+panasonic,400DV020.plf,506862,ACYCd 
+panasonic,4003V020.plf,544,INITIAL_TSK
+panasonic,4003V020.plf,556,DATA_LATCH_TSK
+panasonic,4003V020.plf,572,TRANS_TSK
+panasonic,4003V020.plf,584,EXP1_TSK
+panasonic,4003V020.plf,596,EXP2_TSK
+panasonic,4003V020.plf,608,BLCOM_TSK
+panasonic,4003V020.plf,620,CMD_TSK
+panasonic,4003V020.plf,628,USER_TSK
+panasonic,4003V020.plf,640,OIS_TSK
+panasonic,4003V020.plf,648,SEM_MS_SUBFI
+panasonic,4003V020.plf,664,SEM_MS_SUBO
+panasonic,4003V020.plf,676,USER_FLG
+panasonic,4003V020.plf,704,UART_FLG
+panasonic,4003V020.plf,716,OIS_FLG
+panasonic,4003V020.plf,724,EXP1_FLG
+panasonic,4003V020.plf,736,EXP2_FLG
+panasonic,4003V020.plf,748,TRANS_FLG
+panasonic,4003V020.plf,760,SPI_SUBFI_FLG
+panasonic,4003V020.plf,776,BLCOM_DTQ
+panasonic,4003V020.plf,788,CMD_DTQ
+panasonic,4003V020.plf,796,OIS_DTQ
+panasonic,4003V020.plf,804,DATA_LATCH_DTQ
+panasonic,4003V020.plf,820,USER_CYC
+panasonic,4003V020.plf,832,OIS_CYC
+samyang,7801V360.plf,45073, constraint handler: bad message
+sigma,S00E0124.plf,74858,fix_memorypool
+sigma,S00E0124.plf,74874,cyclichandler
+sigma,S00E0124.plf,74890,alarmhandler
+sigma,S00E0124.plf,75838,Push any key to shutdown the micro T-Kernel.
+sigma,S0160150.plf,182957,fix_memorypool
+sigma,S0160150.plf,182972,cyclichandler
+sigma,S0160150.plf,182986,alarmhandler
+sigma,S0160150.plf,183026,Push any key to shutdown the micro T-Kernel.
+sigma,S04F0110.plf,123981, Tx App memory pool
+sigma,S00B0123.plf,74858,fix_memorypool
+sigma,S00B0123.plf,74874,cyclichandler
+sigma,S00B0123.plf,74890,alarmhandler
+sigma,S00B0123.plf,75838,Push any key to shutdown the micro T-Kernel.
+sigma,S0050153.plf,74858,fix_memorypool
+sigma,S0050153.plf,74874,cyclichandler
+sigma,S0050153.plf,74890,alarmhandler
+sigma,S0050153.plf,75838,Push any key to shutdown the micro T-Kernel.
+sigma,S02D0120.plf,190261,fix_memorypool
+sigma,S02D0120.plf,190276,cyclichandler
+sigma,S02D0120.plf,190290,alarmhandler
+sigma,S02D0120.plf,190330,Push any key to shutdown the micro T-Kernel.
+sigma,S00C0123.plf,74858,fix_memorypool
+sigma,S00C0123.plf,74874,cyclichandler
+sigma,S00C0123.plf,74890,alarmhandler
+sigma,S00C0123.plf,75838,Push any key to shutdown the micro T-Kernel.
+sigma,S0370120.plf,189573,fix_memorypool
+sigma,S0370120.plf,189588,cyclichandler
+sigma,S0370120.plf,189602,alarmhandler
+sigma,S0370120.plf,189642,Push any key to shutdown the micro T-Kernel.
+sigma,S0250120.plf,171777,fix_memorypool
+sigma,S0250120.plf,171792,cyclichandler
+sigma,S0250120.plf,171806,alarmhandler
+sigma,S0250120.plf,171846,Push any key to shutdown the micro T-Kernel.
+sigma,S0090121.plf,74858,fix_memorypool
+sigma,S0090121.plf,74874,cyclichandler
+sigma,S0090121.plf,74890,alarmhandler
+sigma,S0090121.plf,75838,Push any key to shutdown the micro T-Kernel.
+sigma,S0110142.plf,68590,fix_memorypool
+sigma,S0110142.plf,68606,cyclichandler
+sigma,S0110142.plf,68622,alarmhandler
+sigma,S0110142.plf,69570,Push any key to shutdown the micro T-Kernel.
+sigma,S0330112.plf,200013,fix_memorypool
+sigma,S0330112.plf,200028,cyclichandler
+sigma,S0330112.plf,200042,alarmhandler
+sigma,S0330112.plf,200082,Push any key to shutdown the micro T-Kernel.
+sigma,S0260120.plf,172441,fix_memorypool
+sigma,S0260120.plf,172456,cyclichandler
+sigma,S0260120.plf,172470,alarmhandler
+sigma,S0260120.plf,172510,Push any key to shutdown the micro T-Kernel.
+sigma,S0080121.plf,74858,fix_memorypool
+sigma,S0080121.plf,74874,cyclichandler
+sigma,S0080121.plf,74890,alarmhandler
+sigma,S0080121.plf,75838,Push any key to shutdown the micro T-Kernel.
+sigma,S0390110.plf,201319,fix_memorypool
+sigma,S0390110.plf,201334,cyclichandler
+sigma,S0390110.plf,201348,alarmhandler
+sigma,S0390110.plf,201386,Push any key to shutdown the micro T-Kernel.
+sigma,S0460113.plf,196173,fix_memorypool
+sigma,S0460113.plf,196188,cyclichandler
+sigma,S0460113.plf,196202,alarmhandler
+sigma,S0460113.plf,196242,Push any key to shutdown the micro T-Kernel.
+sigma,S0100121.plf,74858,fix_memorypool
+sigma,S0100121.plf,74874,cyclichandler
+sigma,S0100121.plf,74890,alarmhandler
+sigma,S0100121.plf,75838,Push any key to shutdown the micro T-Kernel.
+sigma,S0470110.plf,133605, Tx App memory pool
+sigma,S0040131.plf,74890,fix_memorypool
+sigma,S0040131.plf,74906,cyclichandler
+sigma,S0040131.plf,74922,alarmhandler
+sigma,S0040131.plf,75870,Push any key to shutdown the micro T-Kernel.
+sigma,S0200130.plf,171437,fix_memorypool
+sigma,S0200130.plf,171452,cyclichandler
+sigma,S0200130.plf,171466,alarmhandler
+sigma,S0200130.plf,171506,Push any key to shutdown the micro T-Kernel.
+sigma,S0070142.plf,74858,fix_memorypool
+sigma,S0070142.plf,74874,cyclichandler
+sigma,S0070142.plf,74890,alarmhandler
+sigma,S0070142.plf,75838,Push any key to shutdown the micro T-Kernel.
+sigma,S0530110.plf,157997, Tx App memory pool
+sigma,S00F0124.plf,74858,fix_memorypool
+sigma,S00F0124.plf,74874,cyclichandler
+sigma,S00F0124.plf,74890,alarmhandler
+sigma,S00F0124.plf,75838,Push any key to shutdown the micro T-Kernel.
+sigma,S0380120.plf,110113, Tx App memory pool
+sigma,S02C0120.plf,186865,fix_memorypool
+sigma,S02C0120.plf,186880,cyclichandler
+sigma,S02C0120.plf,186894,alarmhandler
+sigma,S02C0120.plf,186934,Push any key to shutdown the micro T-Kernel.
+sigma,S0060122.plf,74858,fix_memorypool
+sigma,S0060122.plf,74874,cyclichandler
+sigma,S0060122.plf,74890,alarmhandler
+sigma,S0060122.plf,75838,Push any key to shutdown the micro T-Kernel.
+sigma,S00D0131.plf,91575,fix_memorypool
+sigma,S00D0131.plf,91590,cyclichandler
+sigma,S00D0131.plf,91604,alarmhandler
+sigma,S00D0131.plf,91642,Push any key to shutdown the micro T-Kernel.
+sigma,S0150130.plf,170181,fix_memorypool
+sigma,S0150130.plf,170196,cyclichandler
+sigma,S0150130.plf,170210,alarmhandler
+sigma,S0150130.plf,170250,Push any key to shutdown the micro T-Kernel.
+sigma,S00A0122.plf,74858,fix_memorypool
+sigma,S00A0122.plf,74874,cyclichandler
+sigma,S00A0122.plf,74890,alarmhandler
+sigma,S00A0122.plf,75838,Push any key to shutdown the micro T-Kernel.
+sigma,S0120141.plf,758665,micro T-Kernel Version 1.01.01
+sigma,S0120141.plf,758992,init_task can not started
+sigma,S0120141.plf,759104,fix_memorypool
+sigma,S0120141.plf,759120,cyclichandler
+sigma,S0120141.plf,759136,alarmhandler
+sigma,S0120141.plf,760212,Push any key to shutdown the micro T-Kernel.
+sigma,S0120141.plf,1085244,fix_memorypool
+sigma,S0120141.plf,1086252,Push any key to shutdown the micro T-Kernel.
+sigma,S0120141.plf,1501927,fix_memorypool
+sigma,S0120141.plf,1501942,cyclichandler
+sigma,S0120141.plf,1501956,alarmhandler
+sigma,S0120141.plf,1501996,Push any key to shutdown the micro T-Kernel.
+sigma,A0080111.plf,183689,fix_memorypool
+sigma,A0080111.plf,183704,cyclichandler
+sigma,A0080111.plf,183718,alarmhandler
+sigma,A0080111.plf,183758,Push any key to shutdown the micro T-Kernel.
+sigma,S0240120.plf,182633,fix_memorypool
+sigma,S0240120.plf,182648,cyclichandler
+sigma,S0240120.plf,182662,alarmhandler
+sigma,S0240120.plf,182702,Push any key to shutdown the micro T-Kernel.
+sigma,A0050140.plf,74858,fix_memorypool
+sigma,A0050140.plf,74874,cyclichandler
+sigma,A0050140.plf,74890,alarmhandler
+sigma,A0050140.plf,75838,Push any key to shutdown the micro T-Kernel.
+sigma,S02B0120.plf,173021,fix_memorypool
+sigma,S02B0120.plf,173036,cyclichandler
+sigma,S02B0120.plf,173050,alarmhandler
+sigma,S02B0120.plf,173090,Push any key to shutdown the micro T-Kernel.
+sigma,S02B0120.plf,173021,fix_memorypool
+sigma,S02B0120.plf,173036,cyclichandler
+sigma,S02B0120.plf,173050,alarmhandler
+sigma,S02B0120.plf,173090,Push any key to shutdown the micro T-Kernel.
+sigma,A0060131.plf,184693,fix_memorypool
+sigma,A0060131.plf,184708,cyclichandler
+sigma,A0060131.plf,184722,alarmhandler
+sigma,A0060131.plf,184762,Push any key to shutdown the micro T-Kernel.
+sigma,S0230120.plf,170997,fix_memorypool
+sigma,S0230120.plf,171012,cyclichandler
+sigma,S0230120.plf,171026,alarmhandler
+sigma,S0230120.plf,171066,Push any key to shutdown the micro T-Kernel.
+sigma,S0230120.plf,170997,fix_memorypool
+sigma,S0230120.plf,171012,cyclichandler
+sigma,S0230120.plf,171026,alarmhandler
+sigma,S0230120.plf,171066,Push any key to shutdown the micro T-Kernel.
+sigma,A0070120.plf,174125,fix_memorypool
+sigma,A0070120.plf,174140,cyclichandler
+sigma,A0070120.plf,174154,alarmhandler
+sigma,A0070120.plf,174194,Push any key to shutdown the micro T-Kernel.
+sigma,S0220130.plf,171017,fix_memorypool
+sigma,S0220130.plf,171032,cyclichandler
+sigma,S0220130.plf,171046,alarmhandler
+sigma,S0220130.plf,171086,Push any key to shutdown the micro T-Kernel.
+sigma,S0220130.plf,171017,fix_memorypool
+sigma,S0220130.plf,171032,cyclichandler
+sigma,S0220130.plf,171046,alarmhandler
+sigma,S0220130.plf,171086,Push any key to shutdown the micro T-Kernel.
+sigma,S0190140.plf,170637,fix_memorypool
+sigma,S0190140.plf,170652,cyclichandler
+sigma,S0190140.plf,170666,alarmhandler
+sigma,S0190140.plf,170706,Push any key to shutdown the micro T-Kernel.
+sigma,S0190140.plf,170637,fix_memorypool
+sigma,S0190140.plf,170652,cyclichandler
+sigma,S0190140.plf,170666,alarmhandler
+sigma,S0190140.plf,170706,Push any key to shutdown the micro T-Kernel.
+sigma,S01A0130.plf,178685,fix_memorypool
+sigma,S01A0130.plf,178700,cyclichandler
+sigma,S01A0130.plf,178714,alarmhandler
+sigma,S01A0130.plf,178754,Push any key to shutdown the micro T-Kernel.
+sigma,A0040140.plf,74858,fix_memorypool
+sigma,A0040140.plf,74874,cyclichandler
+sigma,A0040140.plf,74890,alarmhandler
+sigma,A0040140.plf,75838,Push any key to shutdown the micro T-Kernel.
+sigma,S0180151.plf,170893,fix_memorypool
+sigma,S0180151.plf,170908,cyclichandler
+sigma,S0180151.plf,170922,alarmhandler
+sigma,S0180151.plf,170962,Push any key to shutdown the micro T-Kernel.
+sigma,S0180151.plf,170893,fix_memorypool
+sigma,S0180151.plf,170908,cyclichandler
+sigma,S0180151.plf,170922,alarmhandler
+sigma,S0180151.plf,170962,Push any key to shutdown the micro T-Kernel.
+sigma,S0030170.plf,74858,fix_memorypool
+sigma,S0030170.plf,74874,cyclichandler
+sigma,S0030170.plf,74890,alarmhandler
+sigma,S0030170.plf,75838,Push any key to shutdown the micro T-Kernel.
+sigma,S0030170.plf,74858,fix_memorypool
+sigma,S0030170.plf,74874,cyclichandler
+sigma,S0030170.plf,74890,alarmhandler
+sigma,S0030170.plf,75838,Push any key to shutdown the micro T-Kernel.
+sigma,S02A0130.plf,172809,fix_memorypool
+sigma,S02A0130.plf,172824,cyclichandler
+sigma,S02A0130.plf,172838,alarmhandler
+sigma,S02A0130.plf,172878,Push any key to shutdown the micro T-Kernel.
+sigma,S02A0130.plf,172809,fix_memorypool
+sigma,S02A0130.plf,172824,cyclichandler
+sigma,S02A0130.plf,172838,alarmhandler
+sigma,S02A0130.plf,172878,Push any key to shutdown the micro T-Kernel.
+sigma,A0030130.plf,74858,fix_memorypool
+sigma,A0030130.plf,74874,cyclichandler
+sigma,A0030130.plf,74890,alarmhandler
+sigma,A0030130.plf,75838,Push any key to shutdown the micro T-Kernel.
+sigma,S0170140.plf,170521,fix_memorypool
+sigma,S0170140.plf,170536,cyclichandler
+sigma,S0170140.plf,170550,alarmhandler
+sigma,S0170140.plf,170590,Push any key to shutdown the micro T-Kernel.
+sigma,S0170140.plf,170521,fix_memorypool
+sigma,S0170140.plf,170536,cyclichandler
+sigma,S0170140.plf,170550,alarmhandler
+sigma,S0170140.plf,170590,Push any key to shutdown the micro T-Kernel.
+sigma,S0210120.plf,171249,fix_memorypool
+sigma,S0210120.plf,171264,cyclichandler
+sigma,S0210120.plf,171278,alarmhandler
+sigma,S0210120.plf,171318,Push any key to shutdown the micro T-Kernel.
+sigma,S0210120.plf,171249,fix_memorypool
+sigma,S0210120.plf,171264,cyclichandler
+sigma,S0210120.plf,171278,alarmhandler
+sigma,S0210120.plf,171318,Push any key to shutdown the micro T-Kernel.
+sigma,S01B0131.plf,135149,micro T-Kernel Version 1.01.01
+sigma,S01B0131.plf,135436,init_task can not started
+sigma,S01B0131.plf,135540,fix_memorypool
+sigma,S01B0131.plf,136616,Push any key to shutdown the micro T-Kernel.
+sigma,S01B0131.plf,728251,fix_memorypool
+sigma,S01B0131.plf,728266,cyclichandler
+sigma,S01B0131.plf,728280,alarmhandler
+sigma,S01B0131.plf,728320,Push any key to shutdown the micro T-Kernel.
+sigma,S01B0131.plf,1610896,fix_memorypool
+sigma,S01B0131.plf,1611844,Push any key to shutdown the micro T-Kernel.
+sigma,S01B0131.plf,2039995,fix_memorypool
+sigma,S01B0131.plf,2040010,cyclichandler
+sigma,S01B0131.plf,2040024,alarmhandler
+sigma,S01B0131.plf,2040064,Push any key to shutdown the micro T-Kernel.
+sigma,S04D0110.plf,132754,pGPush any key to shutdown the micro T-Kernel.
+sigma,S04D0110.plf,133234,init_task can not started
+sigma,S04D0110.plf,133338,fix_memorypool
+sigma,S04D0110.plf,134204,micro T-Kernel Version 1.01.01
+sigma,S04D0110.plf,628893, Tx App memory pool
+sigma,S0340121.plf,135111,micro T-Kernel Version 1.01.01
+sigma,S0340121.plf,135398,init_task can not started
+sigma,S0340121.plf,135502,fix_memorypool
+sigma,S0340121.plf,136578,Push any key to shutdown the micro T-Kernel.
+sigma,S0340121.plf,730405,fix_memorypool
+sigma,S0340121.plf,730420,cyclichandler
+sigma,S0340121.plf,730434,alarmhandler
+sigma,S0340121.plf,730474,Push any key to shutdown the micro T-Kernel.
+sigma,S0270134.plf,36970,fix_memorypool
+sigma,S0270134.plf,37918,Push any key to shutdown the micro T-Kernel.
+sigma,S0270134.plf,475589,fix_memorypool
+sigma,S0270134.plf,475604,cyclichandler
+sigma,S0270134.plf,475618,alarmhandler
+sigma,S0270134.plf,475658,Push any key to shutdown the micro T-Kernel.
+sigma,S0300123.plf,135111,micro T-Kernel Version 1.01.01
+sigma,S0300123.plf,135398,init_task can not started
+sigma,S0300123.plf,135502,fix_memorypool
+sigma,S0300123.plf,136578,Push any key to shutdown the micro T-Kernel.
+sigma,S0300123.plf,748341,fix_memorypool
+sigma,S0300123.plf,748356,cyclichandler
+sigma,S0300123.plf,748370,alarmhandler
+sigma,S0300123.plf,748410,Push any key to shutdown the micro T-Kernel.
