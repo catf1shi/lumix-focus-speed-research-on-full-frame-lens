@@ -80,7 +80,9 @@ sigma/
   Sports_70_200mm_F2_8_DG_DN_OS/  (S0300123.plf)
 leica/
   README.md
+  SL-Lenses/  (SLLens12.plf)
 samyang/
+  AF_35-150mm_F2-2_8/  (7801V360.plf, LAF35150F20_v360.zip)
   README.md
 viltrox/
   README.md
