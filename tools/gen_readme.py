@@ -25,6 +25,7 @@ NOTES = [
     ("13", "通讯链路层", "notes/13_comm-link-layer.md", "MCU/总线/时钟/帧/周期"),
     ("14", "驱动/光圈/防抖", "notes/14_drive-aperture-stabilization.md", "三层模型、推速参数、OIS 协同"),
     ("15", "常量池", "notes/15_literal-pool-constants.md", "三次收敛到 632 个可信常量"),
+    ("16", "五家横比", "notes/16_cross-brand-comparison.md", "架构/代码量/61472 跨品牌"),
 ]
 
 DATA = [
@@ -55,6 +56,9 @@ DATA = [
     ("panasonic_field_sequence.csv", "松下调试字段序列（890 条，驱动三层结构）"),
     ("literal_pool_float.csv", "字面量池浮点常量（632 项，可信）"),
     ("code_regions.csv", "17 支松下代码区偏移与长度"),
+    ("cross_brand_arch.csv", "9 个样本架构与解码率"),
+    ("cross_brand_literal.csv", "跨品牌字面量池常量"),
+    ("cross_brand_summary.csv", "各样本代码字节与常量数"),
 ]
 
 TOOLS = [
@@ -82,6 +86,9 @@ TOOLS = [
     ("periph_map.py", "外设基址聚类"),
     ("literal_pool.py", "字面量池常量提取（v3）"),
     ("code_float_pool.py", "代码区常量扫描（v2）"),
+    ("cross_brand_code.py", "架构识别（三架构竞速）"),
+    ("all_literal.py", "跨品牌字面量池提取"),
+    ("addr_table_scan.py", "地址表扫描（负结果）"),
 ]
 
 def fw_summary():
