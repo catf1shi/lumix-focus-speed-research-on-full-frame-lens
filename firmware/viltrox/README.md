@@ -7,11 +7,11 @@
 | 型号 | 最新版本 | 站点条目 | SD 卡 `.plf` |
 |---|---|---|---|
 | AF 16mm F1.8 L | V2.0 | newsinfo/8946704 | ✅ 已入库 `AF16mm_F18_L/V0220200.plf` |
-| AF 14mm F4.0 Air L | V1.3 | newsinfo/9252881 | ❌ 仅 PC 客户端 |
-| AF 20mm F2.8 Air L | V1.3 | newsinfo/9252833 | ❌ 仅 PC 客户端 |
-| AF 28mm F4.5 L | V1.3 | newsinfo/9252686 | ❌ 仅 PC 客户端 |
-| AF 40mm F2.5 Air L | V1.2 | newsinfo/9252848 | ❌ 仅 PC 客户端 |
-| AF 50mm F2.0 Air L | V1.4 | newsinfo/9252873 | ❌ 仅 PC 客户端 |
+| AF 14mm F4.0 Air L | V1.3 | newsinfo/9252881 | ❌ 仅 PC 客户端（留空 `AF_14mm_F4.0_Air_L/`） |
+| AF 20mm F2.8 Air L | V1.3 | newsinfo/9252833 | ❌ 仅 PC 客户端（留空 `AF_20mm_F2.8_Air_L/`） |
+| AF 28mm F4.5 L | V1.3 | newsinfo/9252686 | ❌ 仅 PC 客户端（留空 `AF_28mm_F4.5_L_Chip/`） |
+| AF 40mm F2.5 Air L | V1.2 | newsinfo/9252848 | ❌ 仅 PC 客户端（留空 `AF_40mm_F2.5_Air_L/`） |
+| AF 50mm F2.0 Air L | V1.4 | newsinfo/9252873 | ❌ 仅 PC 客户端（留空 `AF_50mm_F2.0_Air_L/`） |
 
 其余 5 支的详情页只挂“点击跳转下载页面” → `newsinfo/7742237`（Viltrox Lens 电脑客户端 V1.1.5，Windows `.exe` / macOS `.dmg`），页面上没有 `filedownload` 固件直链。要拿这 5 支只能运行客户端抓包，或在客户端安装目录里找缓存。
 
