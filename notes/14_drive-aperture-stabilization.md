@@ -233,3 +233,12 @@ ChkOISTY  → TYmode · YawOfst · Status
 3. `YawDrv1..4` 的分段边界值 —— 未取到。
 4. 徕卡 `Ramp` 的加速度曲线形式（梯形？S 型？）—— 只有源码路径，无参数。
 5. 松下 OIS 与机身 IBIS 是否共享同一陀螺数据 —— 需要抓总线才能确认。
+
+---
+
+## 8. 修正（2026-12-09）
+
+后续在徕卡固件 0x49C60 区域取到 `configure vcm default`、`Setting power to %i %%`、`Motor Voltage Error`、`Closed Loop disabled`，
+证明**徕卡对焦机构是 VCM 音圈马达（按功率百分比驱动），不是步进**。
+本笔记第 2.2 节把徕卡整体描述为"H 桥 + 步进"不准确：**对焦=VCM，光圈=步进**。
+另发现参数访问走 `getBlockOfValuesAtIndex`（块 + 索引），不是静态地址表。详见 `notes/17`。

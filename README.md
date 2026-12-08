@@ -35,6 +35,7 @@
 | [14](notes/14_drive-aperture-stabilization.md) | 驱动/光圈/防抖 | 三层模型、推速参数、OIS 协同 |
 | [15](notes/15_literal-pool-constants.md) | 常量池 | 三次收敛到 632 个可信常量 |
 | [16](notes/16_cross-brand-comparison.md) | 五家横比 | 架构/代码量/61472 跨品牌 |
+| [17](notes/17_focus-sequence-coordination-calibration.md) | 对焦时序/协同/标定 | 完整链路 + VCM 修正 |
 
 ## 数据集（`data/`）
 
@@ -70,6 +71,7 @@
 | [cross_brand_arch.csv](data/cross_brand_arch.csv) | 15 | 9 个样本架构与解码率 |
 | [cross_brand_literal.csv](data/cross_brand_literal.csv) | 14 | 跨品牌字面量池常量 |
 | [cross_brand_summary.csv](data/cross_brand_summary.csv) | 7 | 各样本代码字节与常量数 |
+| [leica_string_xref.csv](data/leica_string_xref.csv) | 557 | 徕卡字符串交叉引用（557 条） |
 
 ## 工具（`tools/`）
 
@@ -102,6 +104,7 @@
 | [cross_brand_code.py](tools/cross_brand_code.py) | 架构识别（三架构竞速） |
 | [all_literal.py](tools/all_literal.py) | 跨品牌字面量池提取 |
 | [addr_table_scan.py](tools/addr_table_scan.py) | 地址表扫描（负结果） |
+| [leica_xref.py](tools/leica_xref.py) | 徕卡字符串交叉引用 |
 
 ## 固件库（`firmware/`）
 

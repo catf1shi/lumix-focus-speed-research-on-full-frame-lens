@@ -26,6 +26,7 @@ NOTES = [
     ("14", "驱动/光圈/防抖", "notes/14_drive-aperture-stabilization.md", "三层模型、推速参数、OIS 协同"),
     ("15", "常量池", "notes/15_literal-pool-constants.md", "三次收敛到 632 个可信常量"),
     ("16", "五家横比", "notes/16_cross-brand-comparison.md", "架构/代码量/61472 跨品牌"),
+    ("17", "对焦时序/协同/标定", "notes/17_focus-sequence-coordination-calibration.md", "完整链路 + VCM 修正"),
 ]
 
 DATA = [
@@ -59,6 +60,7 @@ DATA = [
     ("cross_brand_arch.csv", "9 个样本架构与解码率"),
     ("cross_brand_literal.csv", "跨品牌字面量池常量"),
     ("cross_brand_summary.csv", "各样本代码字节与常量数"),
+    ("leica_string_xref.csv", "徕卡字符串交叉引用（557 条）"),
 ]
 
 TOOLS = [
@@ -89,6 +91,7 @@ TOOLS = [
     ("cross_brand_code.py", "架构识别（三架构竞速）"),
     ("all_literal.py", "跨品牌字面量池提取"),
     ("addr_table_scan.py", "地址表扫描（负结果）"),
+    ("leica_xref.py", "徕卡字符串交叉引用"),
 ]
 
 def fw_summary():
