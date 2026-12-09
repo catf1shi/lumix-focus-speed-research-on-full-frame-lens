@@ -3,10 +3,13 @@
 **L 卡口镜头侧固件的资料库与基础数据集** —— 面向所有 L 卡口相机固件的逆向开发，
 不绑定机型，用于「相机固件调优 / 镜头固件开发」的镜头侧基础数据。
 
-> 最重要的四篇：**[31 补丁成品与校验](notes/31_lens-patch-artifacts-and-integrity.md)**（可直接烧写的改好固件、`patches/`）、
+> 最重要的四篇：**[36 手动改固件操作手册](notes/36_manual-firmware-patching-guide.md)**（8 步流程 + 风险清单，当前版）、
+> **[34 全库完整性总检](notes/34_all-firmware-integrity-scan.md)**（81 支无签名/无加密/无 CRC，任意字节可改）、
 > **[30 机身参数体系为何是死代码](notes/30_body-param-selector-and-slots.md)**（52 项阈值的消费方从未链接）、
-> **[29 改固件操作手册](notes/29_firmware-mod-playbook.md)**（动哪里/怎么验证/按什么顺序）、
 > **[22 机身-镜头联合分析](notes/22_body-lens-joint-analysis.md)**（tol 在机身侧，共享内存 + 索引字段）。
+> 
+> 配套：可直接烧写的补丁成品见 **[31](notes/31_lens-patch-artifacts-and-integrity.md)**（`patches/`）；
+> 5 支同源代码的步长位置与现值见 **[35](notes/35_cross-lens-step-constant-location.md)**。
 > 
 > **重要更正**：[27 阈值矩阵](notes/27_body-focus-threshold-matrix.md) 的结构解读仍有效，但其消费方已被 [30](notes/30_body-param-selector-and-slots.md) 证明为**未链接的死模块**，数值层面不可改。
 
@@ -42,6 +45,22 @@
 | [18](notes/18_panasonic-base-and-modifiable-sites.md) | 基址确认与可改点 | 松下基址=0x08000000、字段名零引用、首批可改字节 |
 | [19](notes/19_command-0x21-and-handler-family.md) | 命令 0x21 与 handler 族 | 唯一命令码、发送 API、0xF 纠错 |
 | [20](notes/20_frame-encode-function.md) | 组包函数与帧结构 | 帧=索引+16位字、24 项、无 CRC、帧率上限 |
+| [21](notes/21_write-interface-state-machine.md) | 写接口状态机 | 4 状态机、tbh 表、五通道 0xDC 间隔 |
+| [22](notes/22_body-lens-joint-analysis.md) | 机身-镜头联合分析 | tol 在机身侧、共享内存、索引字段 |
+| [23](notes/23_body-lens-sync-frequency.md) | 同步频率 | 同步=曝光帧率、七档栅格 4.2–41.7ms |
+| [24](notes/24_body-lens-dual-is.md) | 双防抖协同 | DualState 八态、镜头 OIS 只 2 轴 |
+| [25](notes/25_body-lens-calibration-contract.md) | 标定契约 | 21 项 vRead*Data、7 项适马专用 |
+| [26](notes/26_dfd-hardware-vs-pdaf-software.md) | DFD 与 PDAF 路径 | DFD 走 ISP 硬件占 2 栅格、PDAF 软件占 1 |
+| [27](notes/27_body-focus-threshold-matrix.md) | 机身阈值矩阵 | 52 项四维结构（消费方为死模块，见 30） |
+| [28](notes/28_threshold-init-table-and-runtime-fill.md) | 阈值初始化表 | 20 对初值、运行时填充痕迹 |
+| [29](notes/29_firmware-mod-playbook.md) | 改固件操作手册(前版) | 动哪里/怎么验证/顺序（已被 36 取代） |
+| [30](notes/30_body-param-selector-and-slots.md) | 机身参数体系是死代码 | 16 槽零写入、族标识落指令区、cbz 回退 |
+| [31](notes/31_lens-patch-artifacts-and-integrity.md) | 镜头补丁成品与校验 | 两档 plf 成品、三层校验全否 |
+| [32](notes/32_header-layout-model-and-version.md) | 包头布局与版本字段 | 0x50 布局、型号码 17/17、无版本字段 |
+| [33](notes/33_body-update-stack-and-signature.md) | 机身更新栈与签名 | lgn 模块组、NAND 分区、ecdsa 无引用、plf 熵 |
+| [34](notes/34_all-firmware-integrity-scan.md) | 全库完整性总检 | 81 支无签名/无加密/无 CRC |
+| [35](notes/35_cross-lens-step-constant-location.md) | 跨镜头步长定位 | 5 支逐字节同源、步长 40/36 因型号而异 |
+| [36](notes/36_manual-firmware-patching-guide.md) | 手动改固件操作手册 | 8 步流程 + 风险清单（当前版） |
 
 ## 数据集（`data/`）
 
