@@ -3,9 +3,10 @@
 **L 卡口镜头侧固件的资料库与基础数据集** —— 面向所有 L 卡口相机固件的逆向开发，
 不绑定机型，用于「相机固件调优 / 镜头固件开发」的镜头侧基础数据。
 
-> 最重要的三篇：**[10 内核级证据](notes/10_rtos-kernel-evidence.md)**（五家跑同一个 μT-Kernel，AF 由 CYC 节拍 + DTQ 队列驱动）、
-> **[11 通信参数](notes/11_comm-params.md)**（身份/能力/位置驱动/校准表四层）、
-> **[08 段级解剖](notes/08_segment-anatomy.md)**（877 段内容分类）。
+> 最重要的四篇：**[29 改固件操作手册](notes/29_firmware-mod-playbook.md)**（动哪里/怎么验证/按什么顺序，先读这篇）、
+> **[22 机身-镜头联合分析](notes/22_body-lens-joint-analysis.md)**（tol 在机身侧，共享内存 + 索引字段）、
+> **[27 阈值矩阵](notes/27_body-focus-threshold-matrix.md)**（52 项四维参数全解）、
+> **[10 内核级证据](notes/10_rtos-kernel-evidence.md)**（五家跑同一个 μT-Kernel，AF 由 CYC 节拍 + DTQ 队列驱动）。
 
 ## 一句话结论
 
