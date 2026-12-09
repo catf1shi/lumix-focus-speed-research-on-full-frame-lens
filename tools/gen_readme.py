@@ -46,6 +46,7 @@ NOTES = [
     ("34", "全库完整性总检", "notes/34_all-firmware-integrity-scan.md", "81 支无签名/无加密/无 CRC"),
     ("35", "跨镜头步长定位", "notes/35_cross-lens-step-constant-location.md", "5 支逐字节同源、步长 40/36 因型号而异"),
     ("36", "手动改固件操作手册", "notes/36_manual-firmware-patching-guide.md", "8 步流程 + 风险清单（当前版）"),
+    ("37", "12 支无步长路径 + 5 支补丁成品", "notes/37_twelve-lenses-no-step-path.md", "误命中辨析（结构体偏移）、5 档保守补丁"),
 ]
 
 DATA = [
