@@ -66,6 +66,7 @@
 | [39](notes/39_competitor-repos-e-mount-and-nikon-qemu.md) | 竞品开源仓库精读 | E卡口规范逐条、离焦单位机制、离轴跑焦机理、QEMU 仿真纪律、对38的六处校正 |
 | [40](notes/40_borrowing-competitor-af-ideas-plan.md) | 借用友商思路优化 L 卡口对焦 | 可行边界、三条可借、镜头侧 P0 三件事、反向陷阱、分阶段执行表 |
 | [41](notes/41_subject-detection-ai-in-firmware.md) | 主体识别（AI 识别）固件实态 | 尼康 resource744 解剖、数值剖面、拓扑重建、引擎在接线缺、四家可解性对比 |
+| [42](notes/42_p0a-vread-field-audit.md) | P0-a 执行：21 项 vRead 复核 | FkDefocusPerStep 已在契约内、静态表 vs 每帧实时、call_count 判死、两处编码教训 |
 
 ## 数据集（`data/`）
 
