@@ -63,6 +63,7 @@
 | [36](notes/36_manual-firmware-patching-guide.md) | 手动改固件操作手册 | 8 步流程 + 风险清单（当前版） |
 | [37](notes/37_twelve-lenses-no-step-path.md) | 12 支无步长路径 + 5 支补丁成品 | 误命中辨析（结构体偏移）、5 档保守补丁 |
 | [38](notes/38_competitor-af-protocols-and-lumix-implications.md) | 竞品对焦协议（尼康Z/索尼E） | 三家链路拓扑对照、六个可参考点、小光圈降权 DFD 假设 |
+| [39](notes/39_competitor-repos-e-mount-and-nikon-qemu.md) | 竞品开源仓库精读 | E卡口规范逐条、离焦单位机制、离轴跑焦机理、QEMU 仿真纪律、对38的六处校正 |
 
 ## 数据集（`data/`）
 
