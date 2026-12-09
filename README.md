@@ -68,6 +68,7 @@
 | [41](notes/41_subject-detection-ai-in-firmware.md) | 主体识别（AI 识别）固件实态 | 尼康 resource744 解剖、数值剖面、拓扑重建、引擎在接线缺、四家可解性对比 |
 | [42](notes/42_p0a-vread-field-audit.md) | P0-a 执行：21 项 vRead 复核 | FkDefocusPerStep 已在契约内、静态表 vs 每帧实时、call_count 判死、两处编码教训 |
 | [43](notes/43_vread-call-timing-and-theoretical-frames.md) | P0-a 三项收尾：调用时机、理论帧数、死代码 | 基址定为 0x11C000000、串无引用（三条路径全 0）、判定事件驱动、N_min 算式、13.9% 死代码及其覆盖局限 |
+| [44](notes/44_lumix-af-and-subject-detection-upgrade-plan.md) | 松下对焦 + 对象识别优化方案（工程规格版） | 四段定位法、驱动层钳步长与补触发、选择器 shim 三件（迟滞/最小保持/丢失外推）、区域下限、识别层不可及、验收指标 |
 
 ## 数据集（`data/`）
 
