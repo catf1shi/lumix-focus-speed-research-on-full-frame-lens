@@ -1,0 +1,7 @@
+lens,file,file_offset,imm8,method
+S-E2470,4006V020.plf,0x042FD6,0x28,strict
+S-R1635,4007V020.plf,0x042AE6,0x28,loose
+S-R24105,4001V020.plf,0x062A06,0x24,strict
+S-R28200,4014V020.plf,0x093C34,0x28,strict
+S-R70300,400DV020.plf,0x091682,0x28,strict
+S-X50,4003V020.plf,0x03476E,0x28,strict
