@@ -3,10 +3,10 @@
 **L 卡口镜头侧固件的资料库与基础数据集** —— 面向所有 L 卡口相机固件的逆向开发，
 不绑定机型，用于「相机固件调优 / 镜头固件开发」的镜头侧基础数据。
 
-> 最重要的四篇：**[30 机身参数体系为何是死代码](notes/30_body-param-selector-and-slots.md)**（52 项阈值的消费方从未链接，先读这篇）、
+> 最重要的四篇：**[31 补丁成品与校验](notes/31_lens-patch-artifacts-and-integrity.md)**（可直接烧写的改好固件、`patches/`）、
+> **[30 机身参数体系为何是死代码](notes/30_body-param-selector-and-slots.md)**（52 项阈值的消费方从未链接）、
 > **[29 改固件操作手册](notes/29_firmware-mod-playbook.md)**（动哪里/怎么验证/按什么顺序）、
-> **[22 机身-镜头联合分析](notes/22_body-lens-joint-analysis.md)**（tol 在机身侧，共享内存 + 索引字段）、
-> **[10 内核级证据](notes/10_rtos-kernel-evidence.md)**（五家跑同一个 μT-Kernel，AF 由 CYC 节拍 + DTQ 队列驱动）。
+> **[22 机身-镜头联合分析](notes/22_body-lens-joint-analysis.md)**（tol 在机身侧，共享内存 + 索引字段）。
 > 
 > **重要更正**：[27 阈值矩阵](notes/27_body-focus-threshold-matrix.md) 的结构解读仍有效，但其消费方已被 [30](notes/30_body-param-selector-and-slots.md) 证明为**未链接的死模块**，数值层面不可改。
 
