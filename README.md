@@ -62,6 +62,7 @@
 | [35](notes/35_cross-lens-step-constant-location.md) | 跨镜头步长定位 | 5 支逐字节同源、步长 40/36 因型号而异 |
 | [36](notes/36_manual-firmware-patching-guide.md) | 手动改固件操作手册 | 8 步流程 + 风险清单（当前版） |
 | [37](notes/37_twelve-lenses-no-step-path.md) | 12 支无步长路径 + 5 支补丁成品 | 误命中辨析（结构体偏移）、5 档保守补丁 |
+| [38](notes/38_competitor-af-protocols-and-lumix-implications.md) | 竞品对焦协议（尼康Z/索尼E） | 三家链路拓扑对照、六个可参考点、小光圈降权 DFD 假设 |
 
 ## 数据集（`data/`）
 
