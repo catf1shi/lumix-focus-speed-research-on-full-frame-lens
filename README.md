@@ -67,6 +67,7 @@
 | [40](notes/40_borrowing-competitor-af-ideas-plan.md) | 借用友商思路优化 L 卡口对焦 | 可行边界、三条可借、镜头侧 P0 三件事、反向陷阱、分阶段执行表 |
 | [41](notes/41_subject-detection-ai-in-firmware.md) | 主体识别（AI 识别）固件实态 | 尼康 resource744 解剖、数值剖面、拓扑重建、引擎在接线缺、四家可解性对比 |
 | [42](notes/42_p0a-vread-field-audit.md) | P0-a 执行：21 项 vRead 复核 | FkDefocusPerStep 已在契约内、静态表 vs 每帧实时、call_count 判死、两处编码教训 |
+| [43](notes/43_vread-call-timing-and-theoretical-frames.md) | P0-a 三项收尾：调用时机、理论帧数、死代码 | 基址定为 0x11C000000、串无引用（三条路径全 0）、判定事件驱动、N_min 算式、13.9% 死代码及其覆盖局限 |
 
 ## 数据集（`data/`）
 
