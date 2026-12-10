@@ -70,6 +70,7 @@
 | [43](notes/43_vread-call-timing-and-theoretical-frames.md) | P0-a 三项收尾：调用时机、理论帧数、死代码 | 基址定为 0x11C000000、串无引用（三条路径全 0）、判定事件驱动、N_min 算式、13.9% 死代码及其覆盖局限 |
 | [44](notes/44_lumix-af-and-subject-detection-upgrade-plan.md) | 松下对焦 + 对象识别优化方案（工程规格版） | 四段定位法、驱动层钳步长与补触发、选择器 shim 三件（迟滞/最小保持/丢失外推）、区域下限、识别层不可及、验收指标 |
 | [45](notes/45_nikon-z-af-teardown-and-lmount-mapping.md) | 尼康 Z 对焦拆解（EP03/EP04）与 L 卡口映射 | 假合焦三层（识别框≠测距窗 / 无 CDAF 精修 / 2013 追踪器与同色样式表）、EXPEED 6 外挂 850KB 灰度识别、11 针与 8 字节帧头补码校验、1000Hz 热线 vs 15Hz 驱动包、闭环仿真、镜头模型 L0–L3 分层 |
+| [46](notes/46_what-nikon-z-teaches-s5m2.md) | 从尼康 Z 能学到 S5M2 什么 | 十条候选三分类（可学/可观测/不可移植）、五条落地（提 DFD 服务频率、按网格重算区域下限、显式升级链、链路序号校验、L1 时序）、两条使用结论（数毛切 AF-S、上限在马达） |
 
 ## 数据集（`data/`）
 
